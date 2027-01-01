@@ -1,0 +1,30 @@
+# Claim board. Open one before work that takes more than one pull request, or that touches files several threads
+# share. Close it when its last pull request merges. A one pull request change inside your own folders needs no
+# claim issue: tools/claim.sh on its task issue is enough.
+name: Claim work
+description: Say which change and files you are working on, so other threads leave them alone.
+title: "Claim: "
+labels: [claim]
+body:
+  - type: input
+    id: who
+    attributes:
+      label: Who is claiming
+      description: The thread's name.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you are building or fixing
+      description: One change. Link the spec if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Folders and files you will touch
+      description: One per line.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+# A question to answer before building. Its result is a page linked on the issue, then follow-up Task issues.
+name: Research
+description: A question to answer before anything is built.
+labels: [research]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What the answer is for
+      description: The decision or the build that waits on it.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [tools, qa]
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+      value: |
+        - [ ] The answer is in a page linked here, with its sources
+        - [ ] Follow-up issues are filed, or the answer says none are needed
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources to start from

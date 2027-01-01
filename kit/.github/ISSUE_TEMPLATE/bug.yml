@@ -1,0 +1,72 @@
+# Something is broken. The first step of the fix is the test that fails because of the bug, and done means that same
+# test passes (library/_templates/issue.md).
+name: Bug
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The steps from opening the product to the problem.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [tools, qa]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The first step is the test that fails because of the bug.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+      description: Lines that can be answered yes or no. One says the failing test passes with the fix.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How to check it is fixed
+      description: The test or run that fails now and passes with the fix.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Exact paths, if known.
+      render: text
+  - type: textarea
+    id: asked
+    attributes:
+      label: Owner's words
+      description: Quote them with the date. Say so when this is a repeat ask ("still", "again").
+  - type: textarea
+    id: read
+    attributes:
+      label: Read first
+      description: The exact pages and skills the thread reads.
+  - type: input
+    id: related
+    attributes:
+      label: Related issues
+      description: An earlier fix of the same thing goes here.
