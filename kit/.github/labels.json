@@ -1,0 +1,13 @@
+{
+  "labels": [
+    { "name": "tools", "color": "c2e0c6", "description": "Scripts, checks, CI and the library itself" },
+    { "name": "qa", "color": "d4c5f9", "description": "Reviews and test plans" },
+    { "name": "task", "color": "ededed", "description": "Build or change one thing (Task form)" },
+    { "name": "bug", "color": "d73a4a", "description": "Something does not work as it should (Bug form)" },
+    { "name": "research", "color": "bfd4f2", "description": "A question to answer before building (Research form)" },
+    { "name": "claim", "color": "fef2c0", "description": "Someone is working on this; the comment says who" },
+    { "name": "double-claim", "color": "b60205", "description": "May be worked twice: two claims, or two pull requests that close it" },
+    { "name": "on-hold", "color": "bfbfbf", "description": "Parked by the owner; not worked and never merged by itself" },
+    { "name": "needs-owner", "color": "e99695", "description": "Waits on a step only the owner can do; the issue says which" }
+  ]
+}

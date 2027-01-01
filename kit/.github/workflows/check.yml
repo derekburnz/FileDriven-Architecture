@@ -1,0 +1,21 @@
+# The required check. It runs what tools/prepush.sh runs, on every pull request and on main.
+# Never add a paths filter to the pull_request trigger, and never rename the job without changing the repo's rule:
+# a required check that does not report leaves the pull request unable to merge.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Library checks and the project gate
+        run: bash tools/prepush.sh --ci

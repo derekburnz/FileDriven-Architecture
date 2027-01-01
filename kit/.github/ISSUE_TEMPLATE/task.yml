@@ -1,0 +1,78 @@
+# A build or a change: one small piece for one fresh thread, done in a day. Short issues that name the files and say
+# what done means are finished more often. The headings match library/_templates/issue.md, so an issue filed by a
+# script reads the same. The pull request that finishes it says "Closes" plus the issue number.
+name: Task
+description: Build or change one thing. Name the files and say what done means.
+labels: [task]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two lines. What a user sees, or what the thread delivers.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: The one area that owns most of the work. Add its label too.
+      options: [tools, qa]
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Exact paths, one per line. The thread opens only these, plus what they need.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The direction and a few concrete steps, with real values. Link a spec once instead of pasting it.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+      description: Lines that can be answered yes or no, each with what answers it.
+      value: |
+        - [ ] 
+        - [ ] Checks green, the change merged and checked, then the issue closed
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How to check
+      description: What someone does in the real thing to see it work, or "not visible".
+    validations:
+      required: true
+  - type: input
+    id: switch
+    attributes:
+      label: Needs a switch
+      description: The switch key, or "no". A change real users can notice ships behind one (CLAUDE.md rule 10).
+  - type: textarea
+    id: asked
+    attributes:
+      label: Owner's words
+      description: Quote them with the date, when this came from the owner.
+  - type: textarea
+    id: read
+    attributes:
+      label: Read first
+      description: The exact pages and skills the thread reads, from the area's CONTEXT.md. It reads these and nothing else.
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Related issues
+      description: Issue numbers this depends on, or that touch the same files, or "none".
+    validations:
+      required: true
