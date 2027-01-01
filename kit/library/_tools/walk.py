@@ -18,6 +18,8 @@ to read, what to write and how the work is checked. A person still walks one are
        was copied in fails here until its rules are merged into that shape.
      - One board was picked: not both the kit's board/README.md and tools/claim.sh, and no "<!-- board:"
        comment left. A board/README.md of the project's own does not count.
+     - On a file board, board/README.md holds the kit's board rules. AGENTS.md sends every session there, so a
+       board/README.md the project had before fails here until the kit's page is added to it.
      - No fill-in mark is left in a page or a config file: the text "<FILL:" outside library/_templates/.
      The last two look only where the kit's own files live (PLACES below), never in the project's other files.
 
@@ -141,6 +143,11 @@ def main() -> int:
         if kit_board and (root / "tools/claim.sh").is_file():
             problems.append("Both board/README.md and tools/claim.sh are here. Pick one board: "
                             "python3 -I tools/init.py board github, or board local")
+        router = agents.read_text(encoding="utf-8", errors="replace") if agents.is_file() else ""
+        if "`board/README.md`" in router and "<!-- board:" not in router and not kit_board:
+            problems.append("board/README.md: AGENTS.md sends every session here, and it does not hold the kit's "
+                            "board rules. Add the kit's board/README.md to it, with its first heading "
+                            f"(\"# {BOARD_WORDS}\"): ADOPT.md section 5")
         found: list[Path] = []
         for place in PLACES:
             start = root / place
