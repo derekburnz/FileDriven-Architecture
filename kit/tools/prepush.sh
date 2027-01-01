@@ -66,7 +66,11 @@ if [ "$CI" = 0 ] && [ "$GIT" = 1 ]; then
 			echo "== nothing to merge: no origin remote, and this is $MAIN or there is no $MAIN branch"
 		fi
 		if [ -n "$THEIRS" ] && ! git merge --no-edit -q "$THEIRS"; then
-			echo "The merge with $MAIN has conflicts. Resolve them (or git merge --abort), then run this again." >&2
+			if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+				echo "The merge with $MAIN has conflicts. Resolve them (or git merge --abort), then run this again." >&2
+			else
+				echo "Git could not merge $MAIN: its own message is above. Fix that, then run this again." >&2
+			fi
 			exit 1
 		fi
 	fi

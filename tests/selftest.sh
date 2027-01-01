@@ -50,13 +50,15 @@ fill_marks() { # stand in for the hand-filled answers
 	grep -rlE '<FILL:' --include='*.md' --include='*.txt' --include='*.json' --include='*.yml' . |
 		grep -v '^./library/_templates/' | xargs sed -i -E 's/<FILL:[^>]*>/filled/g'
 }
-commit() { git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m "$1"; }
+commit() { git add -A && git commit -q -m "$1"; }
 fresh() { # a new copy of the kit, set up and filled, in $WORK/p. $1: github (default) or local
 	rm -rf "$WORK/p"
 	mkdir "$WORK/p"
 	cp -a "$REPO/kit/." "$WORK/p/"
 	cd "$WORK/p" || exit 1
 	git init -q -b main .
+	# a scratch identity, so the merge that prepush makes can commit on a machine that has none set (CI)
+	git config user.name selftest && git config user.email selftest@example.invalid
 	python3 -I tools/init.py project "Harbor Notes" pat/harbor-notes "Pat" >/dev/null
 	python3 -I tools/init.py board "${1:-github}" >/dev/null
 	python3 -I tools/init.py area writing "drafts, edits and fact checks" >/dev/null
@@ -165,9 +167,9 @@ fails "guard refuses a push to main" "a push to main" \
 	bash -c "echo 'refs/heads/work $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
 passes "guard lets a new branch through" \
 	bash -c "echo 'refs/heads/work $HEAD_SHA refs/heads/work $ZERO' | bash tools/githooks/pre-push"
-git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "two"
+git commit -q --allow-empty -m "two"
 NEW_SHA=$(git rev-parse HEAD)
-git -c user.name=t -c user.email=t@example.invalid commit -q --amend --allow-empty -m "rewritten"
+git commit -q --amend --allow-empty -m "rewritten"
 AMENDED=$(git rev-parse HEAD)
 fails "guard refuses a force push" "force push" \
 	bash -c "echo 'refs/heads/work $AMENDED refs/heads/work $NEW_SHA' | bash tools/githooks/pre-push"
