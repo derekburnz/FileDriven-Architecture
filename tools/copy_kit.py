@@ -50,6 +50,8 @@ def main() -> int:
             print(f"  {rel}    (kit copy: {KIT / rel})")
         if any(rel in ("CLAUDE.md", "AGENTS.md") for rel in kept):
             print("Merge CLAUDE.md and AGENTS.md before you run tools/init.py: ADOPT.md section 5 gives the steps.")
+        if "board/README.md" in kept:
+            print("On a file board, add the kit's board/README.md to the project's own: ADOPT.md section 5.")
     return 0
 
 

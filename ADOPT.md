@@ -13,7 +13,7 @@ Pick the smallest size that fits. Moving up later needs no rework: each part of 
 
 | Size | Pick it when | What you set up |
 |---|---|---|
-| **Page** | No file of yours lasts between sessions. Or the project is a handful of files, one assistant, and a second look at each change would be more work than the change | One carry page. Nothing is copied. Its steps are on their own short page, [PAGE.md](PAGE.md): read that and stop here |
+| **Page** | No file of yours lasts between sessions. Or the project is a handful of files, one assistant, and a second look at each change would be more work than the change | One carry page. Nothing is copied. Its steps are on their own short page, [PAGE.md](PAGE.md): read that and stop here. Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/PAGE.md |
 | **Folder** | Files last (a project folder or a repo), the work will run for weeks or has several kinds of work, and the owner wants each change checked by a second look | The kit, in the project's folder. GitHub is not needed |
 | **Team** | The project is on GitHub and several threads or agents work at once | The kit, plus claims, a review thread, a coordinator and scheduled upkeep |
 
@@ -41,7 +41,7 @@ Then list what the project already has. The copy never overwrites a file and set
 | A `CLAUDE.md` or `AGENTS.md` | The copy leaves it alone. You merge it in section 5 |
 | A `.claude/settings.json` | The copy leaves it alone. Add the kit's hook entry to it, or leave the hook out and say so |
 | A `.github/` folder | Its workflows and forms stay. The kit's files go beside them |
-| A `board/` folder of its own | It stays. If you pick the file board in section 6, its issue files share that folder: say so to the owner |
+| A `board/` folder of its own | It stays. If you pick the file board in section 6, its issue files share that folder: say so to the owner. A `board/README.md` of its own then needs the kit's board page added (section 5) |
 | Git hooks of its own (Husky, a `core.hooksPath`, files in `.git/hooks`) | They stay. `tools/prepush.sh` then leaves its push guard out and prints how to call it from the project's own hook |
 | Docs | They stay where they are. Name them in `library/_shared/folders.md` |
 | Tests or CI | They stay. Call the project's test command from `tools/check.sh` |
@@ -69,6 +69,8 @@ Do this before section 6, because the setup commands fill only the kit's pages. 
    - in doubt, `CLAUDE.md` from number 13, because every session loads it
 3. Keep every rule. A rule that came with no reason says "carried over" where its why would be. Never invent a reason.
 4. Show the owner the old page beside the new one. If they are away, go on and put both in your report: nothing is lost, because the old page is in git.
+
+For a `board/README.md` the project already had, when you pick the file board: add the whole of the kit's `board/README.md` to the end of it, first heading included. Why: `AGENTS.md` sends every session to that page for the board's rules, and the walk and the push guard know a file board by that heading. `tools/init.py board local` and the walk both say so while it is missing. On the GitHub board, leave the project's page as it is.
 
 ## 6. Fill it
 The kit's pages hold fill-in marks, the text `<FILL: what goes here>`. Setup is done when none is left. Most are filled by three commands.

@@ -72,7 +72,7 @@ The method answers each with files: a small routed read, a vault that turns repe
 
 ## What it costs
 - Setup takes an hour or two, and upkeep is real work every few days.
-- The full kit suits a project that lasts weeks or more, or one that several sessions work on. A handful of files needs only the one page of the smallest size, and a single afternoon's task needs nothing.
+- The full kit suits a project that lasts weeks or more, or one that several sessions work on. A handful of files needs only the one page of the smallest size ([PAGE.md](PAGE.md)), and a single afternoon's task needs nothing.
 - It does not make an agent right. It makes what went wrong findable, and fixable in one place.
 
 ## Where it came from

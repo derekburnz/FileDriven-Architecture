@@ -12,7 +12,8 @@
 #   6. sets up a project with no GitHub and one with no git at all, and runs the push check in each
 #   7. copies the kit into a project that already has a CLAUDE.md, and sees that file kept and then flagged
 #   8. sets the kit up in a project that has files of its own where the kit's files go (.github/, board/, git
-#      hooks, old docs with a dead link, a text file that is not UTF-8) and sees every one of them left alone
+#      hooks, old docs with a dead link, a text file that is not UTF-8) and sees every one of them left alone,
+#      and that a file board beside the project's own board page is flagged until the kit's page is added
 #   9. sets the kit up in a subfolder of a larger git repo
 set -uo pipefail
 
@@ -248,10 +249,11 @@ own() { # a project with its own files, then the kit copied in, in $WORK/o
 	echo "name: my own check" >.github/workflows/check.yml
 	echo "(kicad_pcb)" >board/main.kicad
 	echo "board notes" >board/notes.md
+	[ "${1:-}" = boardpage ] && echo "# Board: the circuit board" >board/README.md
 	printf 'caf\xe9 notes\n' >docs/old.txt # Latin-1, not UTF-8
 	printf 'caf\xe9 notes\n' >old.md
 	printf 'caf\xe9\n' >tools/legacy.txt
-	python3 -I "$REPO/tools/copy_kit.py" "$WORK/o" >/dev/null
+	python3 -I "$REPO/tools/copy_kit.py" "$WORK/o" >"$WORK/copy.txt"
 }
 own
 passes "init project runs past a text file that is not UTF-8" python3 -I tools/init.py project "Own" pat/own "Pat"
@@ -276,6 +278,22 @@ HEAD_SHA=$(git rev-parse -q --verify HEAD || echo 111111111111111111111111111111
 fails "the guard still refuses a push to main beside it" "a push to main" \
 	bash -c "echo 'refs/heads/work $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
 passes "the project's own check.yml is still as it was" grep -qx "name: my own check" .github/workflows/check.yml
+own boardpage
+passes "the copy says what to do with a board page of the project's own" grep -q "add the kit's board/README.md" "$WORK/copy.txt"
+python3 -I tools/init.py project "Own" pat/own "Pat" >/dev/null
+passes "init board local beside a board page of the project's own" python3 -I tools/init.py board local
+said "it says the kit's board rules are missing there" "does not hold the kit's board rules"
+python3 -I tools/init.py area writing "drafts" >/dev/null
+fill_marks
+fails "walk flags a file board whose page lacks the kit's rules" "does not hold the kit's board rules" \
+	python3 -I library/_tools/walk.py
+passes "the project's own board page is as it was" grep -qx "# Board: the circuit board" board/README.md
+fails "the guard refuses the reviewer's merge until then" "a push to main" \
+	bash -c "echo 'refs/heads/main $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
+cat "$REPO/kit/board/README.md" >>board/README.md
+passes "walk passes once the kit's board page is added to it" python3 -I library/_tools/walk.py
+passes "and the guard lets the reviewer's merge reach main" \
+	bash -c "echo 'refs/heads/main $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
 fresh
 mkdir -p docs/old && echo "[gone](nowhere.md)" >docs/old/notes.md
 commit "kit, and old docs with a dead link"

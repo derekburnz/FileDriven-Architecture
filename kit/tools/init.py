@@ -166,6 +166,10 @@ def board(kind: str) -> int:
         print("Took out the other board's kit files: " + ", ".join(removed) + ".")
     if kept:
         print("Left alone, because it is not the kit's own file: " + ", ".join(kept) + ".")
+    words = BOARD_FILES["local"]["board/README.md"]
+    if kind == "local" and words not in (read(ROOT / "board/README.md") or ""):
+        print("board/README.md does not hold the kit's board rules. Add the kit's board/README.md to it, with its "
+              f"first heading (\"# {words}\"). The walk and the push guard know a file board by that heading.")
     return 0
 
 
