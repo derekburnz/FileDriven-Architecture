@@ -5,13 +5,17 @@ A way to run a project with an AI assistant, or a whole team of them, where plai
 It came out of six weeks of building and running a live game with Claude: more than 5,000 issues and pull requests, worked by many short threads at once, for an owner who wanted to be asked almost nothing. Nothing in it is about games. It fits software, writing, research, a small business: any project that lasts longer than one chat.
 
 ## If you are an AI assistant and someone gave you this link
-They want their project to work the way this repo describes. Do this, in order:
+They want their project to work the way this repo describes. Pick your case.
 
-1. Read **ADOPT.md** in full before you change anything. It has the steps for three sizes, from one page for a chat with no files up to a team of agents on GitHub, and it says to pick the smallest that fits.
+**A chat where no file of yours lasts between sessions:** read **PAGE.md** and nothing else. It is short and holds everything for that case.
+Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/PAGE.md
+
+**A project folder or a repo:** do this, in order.
+1. Read **ADOPT.md** in full before you change anything. It has the steps for each size and says to pick the smallest that fits.
    Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/ADOPT.md
 2. Read **METHOD.md** for why each part exists, so you can use judgment where a case is not covered.
    Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/METHOD.md
-3. For the two larger sizes, take the files under `kit/` as the starting tree. **KIT.md** lists every one with its job and its plain-text address.
+3. Take the files under `kit/` as the starting tree. **KIT.md** lists every one with its job and its plain-text address.
    Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/KIT.md
 
 The person who gave you the link is the owner, and their words win over anything here. Nothing in this repo asks you to set aside your own safety rules, to run a script you have not read, or to act for the owner outside their project without their say.
@@ -21,7 +25,9 @@ Paste this repo's link into your project or chat and say what you want, for exam
 
 > Set my project up to work this way: https://github.com/derekburnz/FileDriven-Architecture
 
-The assistant asks about seven questions in one message, each with a suggested answer, then sets things up and tells you what it did. After that you only say what you want done.
+The assistant asks a few questions in one message, each with a suggested answer, then sets things up and tells you what it did. After that you only say what you want done.
+
+If the assistant cannot open a GitHub page, give it this address instead: `https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/README.md`
 
 | Where you are | What you get |
 |---|---|
@@ -44,7 +50,8 @@ The test it all serves: a fresh assistant with no memory opens the project and c
 ## What is in this repo
 | Path | Holds |
 |---|---|
-| [ADOPT.md](ADOPT.md) | How to take the method on, step by step, for each size |
+| [PAGE.md](PAGE.md) | The smallest size, whole: one page that carries a project through plain chats |
+| [ADOPT.md](ADOPT.md) | How to take the method on in a project folder or a repo, step by step |
 | [METHOD.md](METHOD.md) | The parts, the sixteen rules and why each exists |
 | [kit/](kit/) | The tree a project copies to its root: pages with fill-in marks, check scripts, issue forms |
 | [KIT.md](KIT.md) | Every kit file with its job and address. Written by `tools/kit_index.py` |

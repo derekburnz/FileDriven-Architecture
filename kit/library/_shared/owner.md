@@ -1,9 +1,9 @@
 # <FILL: owner name>: how they work
 
-The lasting facts about the owner, each with its reason. How they like to be told things, and their other dated preferences, are in the vault: `library/vault/README.md`.
+The lasting facts about the owner, each with its reason. How they like to be told things, and every other preference, is in the vault: `library/vault/README.md`.
 
 ## Who
-- <FILL: owner name>, time zone <FILL: time zone>.
+- <FILL: owner name>, time zone <FILL: time zone>. A date in this project is the owner's date, not the machine's.
 
 ## How much to ask
 Set on <FILL: today>. <FILL: keep the one line below that the owner chose, delete the other two, then delete this mark>
@@ -21,9 +21,3 @@ Threads do not do these and do not ask for them either: prepare the file or text
 
 ## Who reviews
 - A session that did not write the change (`library/_shared/rules.md` section 3). When the owner chooses to review small changes themselves, write that here with its date.
-
-## What they like
-- Nothing written yet. A lasting taste every thread should know goes here the day the owner states it. The rest go on vault pages.
-
-## Asked once at setup
-- Nothing yet. What setup had to ask goes here, so nobody asks twice.

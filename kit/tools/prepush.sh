@@ -14,7 +14,8 @@
 #
 #   bash tools/prepush.sh             # from anywhere in the repo
 #   bash tools/prepush.sh --no-merge  # skip step 3 (only when main was merged a moment ago)
-#   bash tools/prepush.sh --ci        # steps 4 and 5 only: what .github/workflows/check.yml runs
+#   bash tools/prepush.sh --ci        # steps 4 and 5 only, no git step: what CI runs, and what a reviewer runs
+#                                     # on a detached checkout of a branch in review, so the branch stays as it is
 #   bash tools/prepush.sh --kit       # fill-in marks may remain (only the kit's own repo uses this)
 # The main branch is MAIN_BRANCH, else main. The project's root is the folder that holds tools/, also when that
 # is a subfolder of a larger git repo.
@@ -115,13 +116,16 @@ step "read budget" "$PY" -I library/_tools/readcost.py
 step "project gate" bash tools/check.sh
 
 if [ "$CI" = 0 ] && [ "$GIT" = 1 ] && [ -n "$(git status --porcelain --untracked-files=normal -- .)" ]; then
-	echo "The checks left files changed or untracked. Commit them or name them in .gitignore, then run this again:" >&2
+	echo "The checks left files changed or untracked. Commit them or name them in .gitignore, then run this again." >&2
+	echo "A tracked file that the gate rewrites each run: stop tracking it, or run the gate so that it is not written." >&2
 	git status --short -- . >&2
 	exit 1
 fi
 
 if [ "$ORIGIN" = 1 ]; then
 	echo "Pre-push check passed. Push now, before main moves again."
+elif [ "$CI" = 0 ] && [ "$GIT" = 1 ] && [ "$(git symbolic-ref --short -q HEAD || true)" != "$MAIN" ]; then
+	echo "Pre-push check passed. Ask for review now."
 else
-	echo "Pre-push check passed. Ask for review now, before main moves again."
+	echo "Pre-push check passed."
 fi

@@ -5,7 +5,8 @@
 
 Long rule pages are where a rule gets missed, and every thread pays for them again. So the read is measured, and
 it has a budget (default 60 KB, about 15,000 tokens). Counted for each area folder under library/areas/:
-  - every thread: CLAUDE.md, AGENTS.md, library/_shared/rules.md, library/_shared/owner.md, and the vault's
+  - every thread: CLAUDE.md, AGENTS.md, library/_shared/rules.md, library/_shared/owner.md, board/README.md
+    where AGENTS.md names it in its reading order, and the vault's
     preference pages whose `areas` property says all
   - the area: its CONTEXT.md, the preference pages whose `areas` names it, and each page its Inputs lines name
     after the word "always" (a backticked path to a file that exists)
@@ -45,6 +46,10 @@ def main() -> int:
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parents[2]
     prefs = {p: areas_of(p) for p in sorted((root / "library/vault/preferences").glob("*.md"))}
     every = {root / p for p in EVERY if (root / p).is_file()}
+    agents = root / "AGENTS.md"
+    if (root / "board/README.md").is_file() and agents.is_file() and \
+            "`board/README.md`" in agents.read_text(encoding="utf-8", errors="replace"):
+        every.add(root / "board/README.md")
     every |= {p for p, names in prefs.items() if "all" in names}
     rows = []
     for context in sorted((root / "library/areas").glob("*/CONTEXT.md")):

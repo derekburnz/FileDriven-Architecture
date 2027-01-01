@@ -5,7 +5,8 @@
 # It refuses two things, because a written rule alone was skipped before:
 #   1. a push to main. Changes reach main through a reviewed pull request and auto-merge, on GitHub.
 #      A project whose board is the folder board/ has no pull requests: there main takes board files and the
-#      reviewer's merge (board/README.md), so this part is off while board/README.md exists.
+#      reviewer's merge (board/README.md), so this part is off while the kit's board/README.md is there. A
+#      board/README.md of the project's own does not turn it off.
 #   2. a force push: a push that would throw away commits the remote branch has. On a branch with an open pull
 #      request that replaces what was reviewed, and armed auto-merge could merge the wrong change.
 # It looks at the commits, not at the flags. A push that only adds commits passes, with or without --force, so the
@@ -24,7 +25,7 @@ blocked=""
 # the project's root: two folders above this file, also when the project is a subfolder of a larger repo
 top=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd || pwd)
 guard_main=1
-[ -f "$top/board/README.md" ] && guard_main=0
+grep -q "Board: for a project with no GitHub" "$top/board/README.md" 2>/dev/null && guard_main=0
 while read -r local_ref local_sha remote_ref remote_sha; do
 	[ -n "${remote_ref:-}" ] || continue
 	case "$remote_ref" in

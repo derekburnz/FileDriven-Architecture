@@ -4,7 +4,7 @@
     python3 -I tools/copy_kit.py <project root>
 
 Every file under kit/ goes to the same path under the project root. A file the project already has is left alone
-and listed with the kit file to merge from. ADOPT.md, "An existing project", says how to merge each kind.
+and listed with the kit file to merge from. ADOPT.md sections 3 and 5 say how to merge each kind.
 Exit 0 when the copy ran, also when files were left alone. Standard library only.
 """
 from __future__ import annotations
@@ -48,6 +48,8 @@ def main() -> int:
         print(f"Left alone {len(kept)} file(s) the project already had. Merge each by hand from the kit's copy:")
         for rel in kept:
             print(f"  {rel}    (kit copy: {KIT / rel})")
+        if any(rel in ("CLAUDE.md", "AGENTS.md") for rel in kept):
+            print("Merge CLAUDE.md and AGENTS.md before you run tools/init.py: ADOPT.md section 5 gives the steps.")
     return 0
 
 
