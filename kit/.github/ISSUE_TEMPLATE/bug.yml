@@ -31,6 +31,18 @@ body:
     validations:
       required: true
   - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The first step is the test that fails because of the bug.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+      description: Lines that can be answered yes or no. One says the failing test passes with the fix.
+    validations:
+      required: true
+  - type: textarea
     id: check
     attributes:
       label: How to check it is fixed

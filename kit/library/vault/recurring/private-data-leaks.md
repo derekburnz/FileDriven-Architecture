@@ -1,6 +1,6 @@
 ---
 name: private-data-leaks
-description: A secret, a person's name or id, or a private number lands in the repo, an issue, a pull request or a run log
+description: A secret, another person's name or id, or a private number lands in the repo, an issue, a pull request or a run log
 areas: [all]
 match: ["secret", "token", "api key", "user id", "username", "leak", "private number"]
 ---
@@ -11,7 +11,7 @@ match: ["secret", "token", "api key", "user id", "username", "leak", "private nu
 **Seen:** carried over with the kit.
 
 **Check:**
-- The diff, the pull request body, issue comments and anything a script prints hold no secret, no person's name or id and no private number.
+- The diff, the pull request body, issue comments and anything a script prints hold no secret, no other person's name or id and no private number.
 - An example uses a made up name and a made up number.
 - A key that was ever shown is burned: the owner makes a new one (`library/_shared/ids-and-secrets.md`).
 

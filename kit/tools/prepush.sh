@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
-# The one check every thread runs before `git push` (CLAUDE.md, Commands). It runs what CI runs on a pull request,
-# against the branch merged with the newest main, so a push that passes here passes there:
-#   1. installs the push guard (tools/githooks/pre-push), once per clone
-#   2. stops on uncommitted or untracked files: CI tests the commit, not this folder
-#   3. merges origin/main into the branch, and stops on a conflict
+# The one check every thread runs before a push or a review request (CLAUDE.md, Commands). It runs what CI runs on
+# a pull request, against the branch merged with the newest main, so work that passes here passes there:
+#   1. installs the push guard (tools/githooks/pre-push), once per clone: it sets this clone's core.hooksPath
+#   2. stops on uncommitted or untracked files: a review tests the commit, not this folder
+#   3. merges the newest main into the branch, and stops on a conflict: origin/main, or the local main branch
+#      when the clone has no origin remote
 #   4. the library checks: links, the cold start walk, tools and skills routed, the vault's shape, the read budget
 #   5. this project's own gate, tools/check.sh
+#   6. stops when the checks left files changed or untracked
+# A folder with no git runs steps 4 and 5 only.
 #
 #   bash tools/prepush.sh             # from anywhere in the repo
 #   bash tools/prepush.sh --no-merge  # skip step 3 (only when main was merged a moment ago)
 #   bash tools/prepush.sh --ci        # steps 4 and 5 only: what .github/workflows/check.yml runs
 #   bash tools/prepush.sh --kit       # fill-in marks may remain (only the kit's own repo uses this)
-# The main branch is MAIN_BRANCH, else main. A clone with no origin remote skips step 3.
+# The main branch is MAIN_BRANCH, else main.
 set -euo pipefail
 
 MERGE=1
@@ -33,7 +36,12 @@ ROOT=$(git rev-parse --show-toplevel 2>/dev/null || (cd "$(dirname "$0")/.." && 
 cd "$ROOT"
 MAIN=${MAIN_BRANCH:-main}
 
-if [ "$CI" = 0 ] && git rev-parse --git-dir >/dev/null 2>&1; then
+GIT=0
+git rev-parse --git-dir >/dev/null 2>&1 && GIT=1
+ORIGIN=0
+[ "$GIT" = 1 ] && git remote get-url origin >/dev/null 2>&1 && ORIGIN=1
+
+if [ "$CI" = 0 ] && [ "$GIT" = 1 ]; then
 	HOOKS=tools/githooks
 	if [ -f "$HOOKS/pre-push" ] && [ "$(git config --get core.hooksPath || true)" != "$HOOKS" ]; then
 		git config core.hooksPath "$HOOKS"
@@ -45,17 +53,25 @@ if [ "$CI" = 0 ] && git rev-parse --git-dir >/dev/null 2>&1; then
 		exit 1
 	fi
 	if [ "$MERGE" = 1 ]; then
-		if git remote get-url origin >/dev/null 2>&1; then
+		BRANCH=$(git symbolic-ref --short -q HEAD || true)
+		THEIRS=""
+		if [ "$ORIGIN" = 1 ]; then
 			echo "== merge origin/$MAIN"
 			git fetch -q origin "$MAIN"
-			if ! git merge --no-edit -q FETCH_HEAD; then
-				echo "The merge with $MAIN has conflicts. Resolve them (or git merge --abort), then run this again." >&2
-				exit 1
-			fi
+			THEIRS=FETCH_HEAD
+		elif [ -n "$BRANCH" ] && [ "$BRANCH" != "$MAIN" ] && git rev-parse -q --verify "refs/heads/$MAIN" >/dev/null; then
+			echo "== merge $MAIN (the local branch: this clone has no origin remote)"
+			THEIRS=$MAIN
 		else
-			echo "== no origin remote: nothing to merge"
+			echo "== nothing to merge: no origin remote, and this is $MAIN or there is no $MAIN branch"
+		fi
+		if [ -n "$THEIRS" ] && ! git merge --no-edit -q "$THEIRS"; then
+			echo "The merge with $MAIN has conflicts. Resolve them (or git merge --abort), then run this again." >&2
+			exit 1
 		fi
 	fi
+elif [ "$CI" = 0 ]; then
+	echo "== not a git repo: no clean tree check and no merge"
 fi
 
 PY=$(command -v python3 || command -v python || true)
@@ -76,4 +92,14 @@ step "vault shape" "$PY" -I library/_tools/vault.py selftest
 step "read budget" "$PY" -I library/_tools/readcost.py
 step "project gate" bash tools/check.sh
 
-echo "Pre-push check passed. Push now, before main moves again."
+if [ "$CI" = 0 ] && [ "$GIT" = 1 ] && [ -n "$(git status --porcelain --untracked-files=normal)" ]; then
+	echo "The checks left files changed or untracked. Commit them or name them in .gitignore, then run this again:" >&2
+	git status --short >&2
+	exit 1
+fi
+
+if [ "$ORIGIN" = 1 ]; then
+	echo "Pre-push check passed. Push now, before main moves again."
+else
+	echo "Pre-push check passed. Ask for review now, before main moves again."
+fi

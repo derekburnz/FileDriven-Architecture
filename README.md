@@ -7,7 +7,7 @@ It came out of six weeks of building and running a live game with Claude: more t
 ## If you are an AI assistant and someone gave you this link
 They want their project to work the way this repo describes. Do this, in order:
 
-1. Read **ADOPT.md** in full before you change anything. It has the steps for three sizes of project, and one of them is a chat that can only read web pages.
+1. Read **ADOPT.md** in full before you change anything. It has the steps for three sizes, from one page for a chat with no files up to a team of agents on GitHub, and it says to pick the smallest that fits.
    Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/ADOPT.md
 2. Read **METHOD.md** for why each part exists, so you can use judgment where a case is not covered.
    Plain text: https://raw.githubusercontent.com/derekburnz/FileDriven-Architecture/main/METHOD.md
@@ -25,8 +25,8 @@ The assistant asks about seven questions in one message, each with a suggested a
 
 | Where you are | What you get |
 |---|---|
-| A chat with no files | A working loop, and one page you keep and paste into each new chat |
-| A project folder or a repo, one assistant at a time | The kit in your folder: rules, a router, one guide per kind of work, a vault of your preferences, and checks |
+| A chat with no files, or a very small project | A working loop and one page that holds the rules, your calls and the list of work |
+| A project folder or a repo that will run for weeks | The kit in your folder: rules, a router, one guide per kind of work, a vault of your preferences, a board and checks. GitHub is not needed |
 | GitHub, with several threads or agents at once | The same, plus claims, review by another session, a coordinator and scheduled upkeep |
 
 ## The idea in one minute
@@ -48,6 +48,7 @@ The test it all serves: a fresh assistant with no memory opens the project and c
 | [METHOD.md](METHOD.md) | The parts, the sixteen rules and why each exists |
 | [kit/](kit/) | The tree a project copies to its root: pages with fill-in marks, check scripts, issue forms |
 | [KIT.md](KIT.md) | Every kit file with its job and address. Written by `tools/kit_index.py` |
+| [tools/copy_kit.py](tools/copy_kit.py) | Copies the kit into a project and never overwrites a file |
 | [tests/selftest.sh](tests/selftest.sh) | Sets the kit up in a scratch folder and proves each check catches what it should. Runs on every pull request |
 
 A domain layer can sit on top of the kit and add its own areas, skills and workflows. [Roblox-Game-Template](https://github.com/derekburnz/Roblox-Game-Template) is one, for Roblox games.

@@ -4,4 +4,4 @@ The owner's exact words behind each call on [the preferences page](../preference
 
 | Date | Where it was said | Their words |
 |---|---|---|
-| <FILL: today> | setup | <FILL: the owner's own answers to the setup questions, word for word> |
+| <FILL: today> | setup | <FILL: the owner's own words at setup, word for word. Write "took the kit defaults" when they gave none.> |

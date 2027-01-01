@@ -1,8 +1,8 @@
 # Issue body (how a small task is written)
 
-Everything starts as an issue, research included. Pick the form that fits: **Task** (build or change something), **Bug** (something is broken), **Research** (a question to answer before building) or **Claim work** (work of several pull requests, or on a file many threads share). A good issue is one pull request of work for one fresh thread: one area, one change, done in a day.
+Everything starts as an issue, research included. Pick the kind that fits: **Task** (build or change something), **Bug** (something is broken), **Research** (a question to answer before building) or **Claim work** (work of several pull requests, or on a file many threads share). A good issue is one pull request of work for one fresh thread: one area, one change, done in a day.
 
-Filed by a script or by hand, the body uses the form's headings.
+Filed from a form, by a script or by hand, the body uses these headings.
 
 Task:
 ```
@@ -10,7 +10,7 @@ Task:
 <what a user sees, or what the thread delivers, in one or two lines>
 
 ### Area
-<one area label from .github/labels.json>
+<one area from the route table in AGENTS.md>
 
 ### Files
 <exact paths the thread changes, and the values it needs>
@@ -38,7 +38,7 @@ Task:
 <numbers, or none>
 ```
 
-- **Bug:** `### What happened`, `### What should happen`, `### Where`, `### Area`, `### How to check it is fixed`, `### Files`, `### Read first`, `### Related issues`. Its first step is the test that fails because of the bug, and its Done means says that same test passes with the fix.
+- **Bug:** `### What happened`, `### What should happen`, `### Where`, `### Area`, `### Steps`, `### Done means`, `### How to check it is fixed`, `### Files`, `### Owner's words`, `### Read first`, `### Related issues`. Its first step is the test that fails because of the bug, and its Done means says that same test passes with the fix.
 - **Research:** `### Question`, `### What the answer is for`, `### Area`, `### Done means`, `### Sources to start from`. Its result is a page linked on the issue, then follow-up Task issues.
 - **A repeat ask** (the owner's words say "still" or "again", or Related issues names an earlier fix of the same thing) says so, and its first step is to find why the earlier fix did not hold.
 
@@ -50,4 +50,4 @@ Whoever files the issue fills every field, so the task thread never decides what
 
 **Split it** when it needs two areas, two pull requests, a spec first (file that issue and write "depends on #n" under Steps), or a file another open issue also changes.
 
-A thread that stops before the work is done leaves one comment on the issue: what is done, what is left, the branch and the pull request.
+A thread that stops before the work is done leaves one line on the issue: what is done, what is left, the branch and the pull request.

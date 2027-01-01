@@ -50,7 +50,7 @@ On a schedule (every few days at a busy project), one thread, one small pull req
 - [ ] Read budget: `python3 -I library/_tools/readcost.py`. Put each area's total in the pull request beside the last pass's. An area that grew gets its biggest page trimmed or split.
 - [ ] Cold start test on one area, a different one each pass: as a thread with no memory open `AGENTS.md`, then that area's `CONTEXT.md`. Does it name its inputs as exact paths, the job, the output and the check?
 - [ ] Is it still true? Read the vault's preference pages and the memory copy against the repo and the owner's newer calls. Never drop a call: name the newer one that replaced it.
-- [ ] Old work folders of issues closed over a week ago move to the archive. Deleting for good is the owner's call.
+- [ ] Work folders of issues closed over a week ago move to an archive folder. Deleting for good is the owner's call.
 
 ## 7. Repeat pass
 Every week or so, one thread reads what no nightly check can: a week of review verdicts, the asks the owner had to repeat, and the owner's own messages. It puts each repeat in the place that stops it:
@@ -61,7 +61,7 @@ Every week or so, one thread reads what no nightly check can: a week of review v
 
 ## 8. When the owner is away
 - Every open issue and pull request keeps moving. Each thread takes its own pick and writes its assumptions in the pull request and its end report.
-- The owner's own list still holds. Such a step is parked for the next report and the rest goes on.
+- What needs the owner's word still needs it. Such a step is parked for the next report and the rest goes on.
 - One report when they are back, in their shape: what shipped, what is done, what is parked for them, each with a pick.
 
 ## Check
@@ -70,7 +70,7 @@ Before every post to the owner, read it once against `library/vault/preferences/
 ## Known traps
 - **An OK does not carry to new work,** and an OK "for tonight" ends that night.
 - **Two threads on one issue:** an issue with no claim can still have an open pull request. The claim step checks both.
-- **Session ids die with a project.** Never store them.
+- **Session ids die with a project.** Never store one as the way to find something later.
 - **A new tool or method in an end report** gets a `tools` issue the same day to route it. An unrouted one is forgotten by the next thread.
 - **Cancelling runs in bulk** cancels runs other threads need. Never.
 

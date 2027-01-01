@@ -14,9 +14,9 @@ Files or values: <paths, switch name, numbers>.
 Out of scope: <what not to touch, and other open work in nearby files>.
 Depends on: <issue or pull request, or "nothing">.
 
-Claim it first (tools/claim.sh). Go with your own recommendation where a pick can settle it.
+Claim it first (library/_shared/rules.md section 3). Go with your own recommendation where a pick can settle it.
 Finish: tools/prepush.sh passes, the pull request is open and ready for review with "Closes #<N>",
-or "Part of #<N>" when a check is owed after the merge. Send the review thread one line with its number.
+or "Part of #<N>" when a check is owed after the merge. Ask for review the way rules.md section 3 says.
 Stay with it until it merges, run the owed check, close the issue, then send one end report and end.
 ```
 

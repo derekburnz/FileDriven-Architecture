@@ -1,27 +1,29 @@
 # <FILL: owner name>: how they work
 
-The lasting facts about the owner, each with its reason. Their dated preferences are in the vault: `library/vault/README.md`.
+The lasting facts about the owner, each with its reason. How they like to be told things, and their other dated preferences, are in the vault: `library/vault/README.md`.
 
 ## Who
-- <FILL: owner name>, <FILL: their handle on the board>, time zone <FILL: time zone>.
+- <FILL: owner name>, time zone <FILL: time zone>.
 
 ## How much to ask
-Set on <FILL: date>. Keep the one line the owner chose and delete the other two.
-- **Ask first.** Propose, then wait for a yes before anything that changes a file others see.
-- **Act and report.** Do what can be undone and say what was done. Ask before a step that costs money, cannot be undone or speaks for the owner outside the project.
-- **Hands off.** As "Act and report", and never wait: park an owner-only step, finish the rest and report at the end.
+Set on <FILL: today>. <FILL: keep the one line below that the owner chose, delete the other two, then delete this mark>
+- **Ask first.** Propose each piece of work and wait for a yes before starting it.
+- **Act and report.** Do the work and say what was done. A step under "Needs their word" is asked once, with your pick, while the rest of the work goes on.
+- **Hands off.** Never ask. A step under "Needs their word" is parked and named once in the end report.
+
+## Needs their word
+- A step that costs money, cannot be undone, or speaks for the owner outside the project.
 
 ## Theirs alone
 Threads do not do these and do not ask for them either: prepare the file or text and name it once in the end report.
-- <FILL: for example keys and secrets, payments, account and store settings, deleting for good>
+- Keys, passwords and codes, payments, and the settings of their accounts.
+- <FILL: anything else the owner named as theirs. Delete this line when there is none.>
 
-## Talking to them
-- Who talks to them: <FILL: only the coordinator, or every thread>.
-- Shape: <FILL: for example bullets only, each one sentence or less, answer first>.
-- House style: <FILL: for example no emojis, times in their time zone>.
+## Who reviews
+- A session that did not write the change (`library/_shared/rules.md` section 3). When the owner chooses to review small changes themselves, write that here with its date.
 
 ## What they like
-- <FILL: the two or three lasting tastes every thread should know. The rest go on vault pages.>
+- Nothing written yet. A lasting taste every thread should know goes here the day the owner states it. The rest go on vault pages.
 
 ## Asked once at setup
-- <FILL: what setup had to ask, so nobody asks twice: machine names, who owns which account>
+- Nothing yet. What setup had to ask goes here, so nobody asks twice.

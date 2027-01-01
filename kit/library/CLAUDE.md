@@ -15,7 +15,7 @@ The working library of this repo: what a thread reads, which tools it uses and w
 | `memory/` | a copy of the host's memory and instructions |
 
 ## Keeping it clean
-- Never secrets, a person's name or id, or private numbers.
-- A one-off deliverable goes in the shared work folder, not here. It comes here only when a guide page links it.
+- Never secrets, another person's name or id, or private numbers.
+- A one-off deliverable goes in the work folder (`library/_shared/folders.md`), not here. It comes here only when a guide page links it.
 - A dated page is a record: once its lasting lines are in a guide page or the vault, delete it. Git keeps every deleted file.
 - A moved or deleted page gets a row in [moved.md](_shared/moved.md) in the same pull request.

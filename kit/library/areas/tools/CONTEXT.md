@@ -11,7 +11,9 @@ One job: fix or change one `tools` issue in the scripts, the checks, the workflo
 Do NOT load: other areas' folders, or product code beyond what the script runs.
 
 ## Owns
-`tools/`, `.github/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `library/_shared/`, `library/_templates/`, `library/_tools/`.
+- `tools/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `library/_shared/`, `library/_templates/`, `library/_tools/`.
+- `.github/`. <!-- board:github -->
+- `board/README.md`. <!-- board:local -->
 
 ## Process
 1. A new script, workflow, skill or method is done when it is routed: a row in `library/_shared/tools.md` (for a skill, `library/_shared/skills.md`) and a line in the `CONTEXT.md` of each area that should use it, saying when.
@@ -24,10 +26,10 @@ Do NOT load: other areas' folders, or product code beyond what the script runs.
 The script's own run on the branch is green, review passes, and the next real run after the merge did its job. Read the job, not the badge.
 
 ## Known traps
-- **The required check must always report.** Never put a path filter on the check workflow's pull request trigger, and never rename its job without changing the repo's rule.
+- **The required check must always report.** Never put a path filter on the check workflow's pull request trigger, and never rename its job without changing the repo's rule. <!-- board:github -->
 - **A tool version bump** can reformat or re-lint everything. One bump per pull request, with nothing else in it.
 - **Never loosen a rule to get one pull request through.** A change that is right all the same gets an allow line with its reason.
-- **Run logs of a public repo are public,** hand runs too. Never print a key, a person's name or an id.
+- **Run logs of a public repo are public,** hand runs too. Never print a key, another person's name or an id.
 
 ## Files here
 - Every script, workflow and method is listed in `library/_shared/tools.md`, not here.

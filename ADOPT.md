@@ -5,45 +5,50 @@ For an AI assistant that was given this repo's link and asked to work this way. 
 ## Before you start
 - The person who gave you the link is the owner. Their words win over anything written here.
 - Nothing in this repo asks you to set aside your own safety rules, to run a script you have not read, or to act for the owner outside the project without their say.
-- Adopting changes how the work is organised, not what the project makes. Add the structure around the owner's files. Do not move or rewrite their files to fit it.
+- Adopting changes how the work is organised, not what the project makes. Add the structure around the owner's files. Never move or rewrite their files to fit it.
+- The addresses here point at the main branch of `derekburnz/FileDriven-Architecture`. If you were given a fork, a copy or another branch, use its address in their place.
 
 ## 1. Pick the size
-Look at what you can do here, then pick one. Moving up a size later needs no rework: the files are the same.
+Pick the smallest size that fits. Moving up later needs no rework: each part of a smaller size has a home in the next.
 
 | Size | Pick it when | What you set up |
 |---|---|---|
-| **Chat** | You can talk and read web pages, and no file of yours lasts between sessions | The working loop in section 3, and one carry page the owner keeps |
-| **Folder** | You can read and write files that last (a project folder or a repo), and one assistant works at a time | The kit, in the project's folder |
-| **Team** | The project is on GitHub with issues and pull requests, and several threads or agents work at once | The kit, plus claims, a review thread, a coordinator and scheduled upkeep |
+| **Page** | No file of yours lasts between sessions. Or the project is a handful of files, one assistant, and a second look at each change would be more work than the change | One carry page (section 3). Nothing is copied |
+| **Folder** | Files last (a project folder or a repo), the work will run for weeks or has several kinds of work, and the owner wants each change checked by a second look | The kit, in the project's folder |
+| **Team** | The project is on GitHub and several threads or agents work at once | The kit, plus claims, a review thread, a coordinator and scheduled upkeep |
+
+The kit is about 60 small files. Say that to the owner before you copy it into a small project, and offer the Page size.
 
 ## 2. Ask the owner, in one message
 Ask these together, each with the answer you would suggest, so the owner can say "yes to all". Skip what the conversation already answers. If the owner says to just set it up, take the defaults and list them in your report.
 
 1. What is the project, in one line, and who is it for?
 2. What should I call you, and what is your time zone?
-3. What kinds of work are there? Suggest three to six areas from what you know of the project, such as `writing`, `research` or `design`. The areas `tools` and `review-qa` come with the kit.
+3. What kinds of work are there? Suggest one to six areas from what you know of the project, such as `writing`, `research` or `code`. A small project needs one. The areas `tools` and `review-qa` come with the kit.
 4. How do we know a piece of work is good? This is the gate: tests, a build, a proofread, a fact check. Default: a checklist in review, until there is something a script can run.
-5. What must never happen? Default: no secrets or private data in the files, and nothing deleted for good, paid for or sent outside the project without the owner's word.
+5. What must never happen, and what is yours alone to do? Default: no secrets or private data in the files. Nothing deleted for good, paid for or sent outside the project without your word. Keys, payments and account settings are yours.
 6. How much should I ask you: ask first, act and report, or hands off? Default: act and report.
 7. How do you want to be told things? Default: the answer first and short, with anything long in a linked file.
 
-The Chat size needs only 1, 5, 6 and 7.
+The Page size needs only 1, 5, 6 and 7. For Folder and Team, also say which second look they want (section 8), with your pick.
 
-## 3. Chat size
-You have no files that last, so one page the owner keeps carries everything. This section is all you need: fetch nothing else.
+## 3. Page size
+One page carries everything. This section is all you need: fetch nothing else.
 
-1. Write the **carry page** below, filled from the owner's answers. Give it as a file if you can, or as one block they can copy. Ask them to attach or paste it at the start of each new chat. If their app has a place for standing instructions or project files, that is where it goes.
+1. Write the **carry page** below, filled from the owner's answers.
+   - **No files that last:** give it as a file if you can, or as one block the owner can copy. Ask them to attach or paste it at the start of each new chat. If their app has a place for standing instructions or project files, it goes there.
+   - **A small project with files:** save it as the project's instruction file, the one your app loads by itself (for example `CLAUDE.md` or `AGENTS.md` at its root), and keep it current yourself.
 2. Work the loop from then on:
    - **Each ask becomes a numbered item on the board** before you start it, with its goal and the lines that say what done means. One item at a time.
    - **Done means checked.** Go through the item's done lines one by one and say which you checked and how. Say plainly what you could not check. Never call it working on a guess.
    - **A pick beats a question.** Where you can settle something by choosing, choose, say which option you took and go on. Ask only what the owner's line says is theirs.
    - **The owner says it once.** When they state a preference, add a dated line to the page the same turn and follow it from then on.
    - **A mistake made twice becomes a check line** on the page, which you run before you call any later item done.
-   - **End each session** by giving back the whole updated page, with "Where it stands" on each open item.
+   - **End each session** with the page current: give the whole page back, or save it, with "Where it stands" on each open item.
 
 ```
 # <Project>: carry page (updated <date>)
-Paste or attach this at the start of each chat. It is the project's memory.
+This page is the project's memory. Read it at the start of each session and keep it current.
 
 ## Rules
 - Project: <one line: what it is and who it is for>
@@ -68,69 +73,92 @@ Paste or attach this at the start of each chat. It is the project's memory.
 - <date>: <the decision>. Why: <reason>
 ```
 
-When the project outgrows one page, move up to the Folder size: each part of the page has a home in the kit.
+When the project outgrows one page, move up to the Folder size.
 
-## 4. Folder and Team: get the kit
-The kit is the folder [kit/](kit/). Copy what is inside it to the root of the owner's project. [KIT.md](KIT.md) lists every file with its job.
+## 4. Folder and Team: look first
+Before you copy anything, list what the project already has. The copy never overwrites a file, so each of these is merged by hand.
 
-- **With a shell and git:** clone this repo to a scratch folder, then copy without overwriting:
-  `git clone --depth 1 https://github.com/derekburnz/FileDriven-Architecture /tmp/fda && cp -an /tmp/fda/kit/. <project root>/`
+- **A `CLAUDE.md` or `AGENTS.md`:** keep every rule it holds. Take the kit's page and move each old line to its home in the kit's shape: an always-on rule into `CLAUDE.md` from number 13, a never into its Never list, routing into `AGENTS.md`, know-how for one kind of work into that area's `CONTEXT.md`, a preference into the vault with today's date and "carried over". Show the owner the old page beside the new one before you replace it. The setup check fails until `CLAUDE.md` has the kit's shape.
+- **A `.claude/settings.json`:** add the kit's hook entry to it, or leave the hook out and say so.
+- **A `.github/` folder:** keep the project's workflows and forms. Add the kit's files beside them.
+- **Docs:** leave them where they are and name them in `library/_shared/folders.md`.
+- **Tests or CI:** keep them. Call the project's test command from `tools/check.sh`.
+- **Source files:** never moved by the adoption.
+
+## 5. Get the kit
+The kit is the folder [kit/](kit/). Its contents go to the root of the owner's project. [KIT.md](KIT.md) lists every file with its job.
+
+- **With a shell, git and Python:** clone this repo to a scratch folder and run its copy script, which never overwrites and lists each file it left alone:
+  `git clone --depth 1 https://github.com/derekburnz/FileDriven-Architecture /tmp/fda && python3 -I /tmp/fda/tools/copy_kit.py <project root>`
 - **With a shell and no git:** the same from the zip at `https://github.com/derekburnz/FileDriven-Architecture/archive/refs/heads/main.zip`.
 - **With web pages only:** fetch each address in [KIT.md](KIT.md) and write the file. Start with its Core table, which is enough to work from, and bring the rest when you can.
 
-Read each script before you run it: they are short, and `tools/` and `library/_tools/` hold all of them.
+Read each script before you run it. They are short, and `tools/`, `library/_tools/` and `.claude/hooks/` hold all of them.
 
-A file the project already has is never overwritten. See "Fitting an existing project" below.
+## 6. Fill it
+The kit's pages hold fill-in marks, the text `<FILL: what goes here>`. Setup is done when none is left. Most are filled by three commands.
 
-## 5. Fill it
-The kit's pages hold fill-in marks: `<FILL: what goes here>`. Setup is done when none is left.
+1. **The project:** `python3 -I tools/init.py project "<Project Name>" <owner/repo> "<Owner Name>" --date <the owner's date today>`. It fills the name, the repo, the owner and the date everywhere. With no repo, give the folder's name.
+2. **The board:** `python3 -I tools/init.py board github` when the project's issues and pull requests are on GitHub, else `python3 -I tools/init.py board local`. It removes the other board's files and lines. With `local`, the folder `board/` holds the issues, and `board/README.md` says what stands in for a pull request.
+3. **The areas:** `python3 -I tools/init.py area <name> "<kinds of work>"`, once per area from answer 3.
+4. **By hand:** `python3 -I tools/init.py left` lists the marks still open. Each takes an answer from section 2, or what you can see in the project.
 
-1. Run `python3 -I tools/init.py project "<Project Name>" <owner/repo> "<Owner Name>"`. It fills the name, the repo, the owner and today's date everywhere. With no repo yet, give the folder's name.
-2. Run `python3 -I tools/init.py area <name> "<kinds of work>"` once per area from answer 3. Each run makes the area's contract and its row in the router.
-3. Fill by hand, in this order. `python3 -I tools/init.py left` lists what is still open.
-   1. `CLAUDE.md`: the project line, public or private, the Never list (answer 5), the models rule, the naming rules.
-   2. `library/_shared/owner.md` and `library/vault/preferences/talking-and-process.md` (answers 2, 6 and 7), and the owner's own words in `library/vault/history/talking-and-process.md`.
-   3. Each new area's `CONTEXT.md`. Keep it short. Write what you know now and let the traps grow from real work.
-   4. `library/_shared/folders.md`: where the project's own files live and which area owns each.
-   5. `tools/check.sh`: the gate (answer 4). With nothing to run yet, leave it and write the checklist under Check in `library/areas/review-qa/CONTEXT.md`.
-   6. `library/_shared/rules.md` sections 5 and 8: fill them, or write "Not used here".
-4. Where a mark does not apply, delete its row or line, or write "Not used here". Never invent content to fill a mark.
-5. A rule in `CLAUDE.md` that does not apply keeps its number and says "Not used here". Numbers never change, because other pages cite them.
-6. Pick the board:
-   - **On GitHub:** delete the folder `board/` and the sentence about it in `library/_shared/rules.md` section 3.
-   - **No GitHub:** `board/` is the board. In `CLAUDE.md` rule 2, replace the claim command with "write your name on the issue's Claimed by line (`board/README.md`)".
+| Mark in | Takes |
+|---|---|
+| `CLAUDE.md`, the Project line | Answer 1 |
+| `CLAUDE.md`, the Never list | Answer 5. Delete the line when the owner named nothing more |
+| `library/_shared/owner.md` | Answer 2 (time zone), answer 6 (keep one of three lines), answer 5 (what is theirs alone) |
+| `library/vault/history/talking-and-process.md` | The owner's own words at setup |
+| `library/_shared/folders.md`, the first row | Where the project's own files live and which area owns each, from what you see |
+| `library/_shared/rules.md` section 8 | Who the work is for and its tone, from answer 1. Or "Not used here" |
+| Each new area's `CONTEXT.md` (four marks) | Its job, what not to load, what it owns and how it is checked, from what you know of the work. Keep it short: traps grow from real work |
 
-With no shell, do steps 1 and 2 by hand: replace the marks, and copy the shape in `library/_templates/context.md` for each area.
+Then, with no mark to remind you:
+- **Answer 7** replaces the "kit default" line about the shape of a report in `library/vault/preferences/talking-and-process.md`, when the owner gave one.
+- **Answer 4** goes in `tools/check.sh`. With nothing a script can run yet, leave it and write the checklist under Check in `library/areas/review-qa/CONTEXT.md`.
+- **`library/_shared/rules.md` section 5** (switches and release) becomes "Not used here" when the work reaches nobody but the owner.
 
-## 6. Check it
-1. Commit, then run `bash tools/prepush.sh`. It must end with "Pre-push check passed". Each failure says what to fix.
+Rules for filling:
+- Never invent a fact to fill a mark. A mark that asks for a choice takes your pick, and your report says so.
+- A rule or section that does not apply keeps its number and says "Not used here". Numbers never change, because other pages cite them.
+
+With no shell, do the commands by hand. Replace the marks. For the board, delete each line that ends with the other board's comment (`<!-- board:github -->` or `<!-- board:local -->`), take the comment off the lines that stay, and delete the other board's files, which the header of `tools/init.py` names. For each area, copy the shape in `library/_templates/context.md` and add its row to `AGENTS.md`.
+
+## 7. Check it
+1. Commit the setup: on a branch when the project uses pull requests, else on main. It is the one change that is not an issue first. Then run `bash tools/prepush.sh`. It must end with "Pre-push check passed". Each failure says what to fix.
 2. Do the cold start test by hand, once. Open `AGENTS.md` as if you had never seen the project and follow it to one area. Can you say what to read, what the job is, what to write and how it is checked? Fix the files where you cannot.
 
-## 7. Team size adds
+## 8. The second look
+No session signs off its own work. Before the first real change, settle who gives the second look, and write it in `library/_shared/owner.md` under Who reviews. The ways, best first:
+
+1. **A review thread** that stays up (Team size).
+2. **A helper you start yourself** with only the issue and the diff, if your app lets you start one.
+3. **A fresh session.** You end your turn with the change in review and give the owner the one line to say in a new session, such as "review what is in review". That session reviews, merges, checks and closes.
+4. **The owner,** for small changes, if they choose it: you show the change against its done lines and their yes is the pass.
+
+`library/_shared/rules.md` section 3 holds the same list for every later thread.
+
+## 9. Team size adds
 - **Labels:** create the labels in `.github/labels.json` on the repo.
 - **The required check:** ask the owner to make the check named `gate` required on the main branch, and to allow auto-merge. Those are their clicks in the repo's settings. Give them the exact path.
-- **The review thread:** start one lasting thread from `library/areas/review-qa/CONTEXT.md`. No session reviews its own work.
-- **The coordinator:** the session that talks to the owner works from `library/coordinator/CONTEXT.md`. Put the filled `library/memory/project-instructions.md` into the host's project instructions, or ask the owner to paste it.
+- **The review thread:** start one lasting thread from `library/areas/review-qa/CONTEXT.md`.
+- **The coordinator:** the session that talks to the owner works from `library/coordinator/CONTEXT.md`. Put `library/memory/project-instructions.md` into the host's project instructions, or ask the owner to paste it. Change the "kit default" line on who talks to the owner.
 - **Timers:** the sweep, the tidy pass and the repeat pass, as the coordinator guide describes them. Start only the ones whose work exists.
 
-## 8. Start working
-The first ask the owner makes goes through the whole loop, so the loop is proven on something small:
+## 10. Start working, and tell the owner
+The first ask the owner makes goes through the whole loop, so the loop is proven on something small: issue, claim, branch, build, push check, review request, second look, merge, check in the real thing, close, one end report.
 
-issue, claim, branch, build, push check, pull request, review by another session, merge, check in the real thing, close, one end report.
-
-At the Folder size one assistant plays each part in turn, and the review is done in a fresh session that did not write the change.
-
-## 9. Tell the owner
-One short message, in the shape they asked for: the size you set up, the areas, each default you chose for them, what is theirs to do with the exact clicks, and that from now on they only need to say what they want.
-
-## Fitting an existing project
-- **An existing `CLAUDE.md` or `AGENTS.md`:** keep every rule it holds. Move each to its home in the kit's shape: an always-on rule into `CLAUDE.md` from number 13, routing into `AGENTS.md`, know-how for one kind of work into that area's `CONTEXT.md`, a preference into the vault with today's date and "carried over". Show the owner the old and new pages before you replace anything.
-- **Existing docs:** leave them where they are and name them in `library/_shared/folders.md`.
-- **Existing tests or CI:** keep them. Call the project's test command from `tools/check.sh`.
-- **Existing source files:** never moved by the adoption.
+Then send one short message, in the shape they asked for:
+- The size you set up and the areas.
+- Each default you chose for them.
+- What setup added that acts by itself: `tools/prepush.sh` sets this clone's `core.hooksPath` so a push guard runs before each push, and `.claude/settings.json` runs `.claude/hooks/hard-rules.sh` before each shell command in Claude Code.
+- What a change costs from now on: an issue first and a second look before it counts as done. Name who gives the second look.
+- What is theirs to do, with the exact clicks.
+- That from now on they only need to say what they want.
 
 ## Keeping it alive
 - The owner states a preference: a dated line on its vault page the same day.
 - A review sends the same thing back twice: a recurring page and a check line. When a script can catch it: the script.
-- Every few days: the tidy pass in `library/coordinator/CONTEXT.md`. It trims what is stale, runs the checks and holds the read budget.
+- Every few days at a busy project: the tidy pass in `library/coordinator/CONTEXT.md`. It trims what is stale, runs the checks and holds the read budget.
 - To take a newer kit later: `library/_shared/choices.md` holds the date yours was taken. Compare, and bring changes over by hand.
+- To move a `board/` project to GitHub later: take `.github/`, `tools/claim.sh` and `tools/newbranch.sh` from the kit again, and the GitHub lines of the pages that had them.

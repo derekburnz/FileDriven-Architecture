@@ -4,11 +4,13 @@
 #   bash tests/selftest.sh
 # It copies kit/ to a scratch folder and:
 #   1. runs every library check on the untouched kit
-#   2. fills the project's name and adds an area with tools/init.py, as setup does
+#   2. fills the project's name, picks the board and adds an area with tools/init.py, as setup does
 #   3. sees that the walk lists the fill-in marks still open, then fills them and runs the whole push check
 #   4. breaks one thing at a time and sees that the right check fails: a link, an unrouted script, a contract
 #      heading, a loose file, a vault page no check links, a read over the budget
 #   5. feeds the push guard and the hard rules hook a push to main and a force push, and sees both refused
+#   6. sets up a project with no GitHub and one with no git at all, and runs the push check in each
+#   7. copies the kit into a project that already has a CLAUDE.md, and sees that file kept and then flagged
 set -uo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -38,16 +40,27 @@ fails() { # name, words the output must hold, command...
 		sed 's/^/      /' "$WORK/out.txt"
 	else ok "$name"; fi
 }
-fresh() { # a new copy of the kit, set up and filled, in $WORK/p
+said() { # name, words the output of the command before must hold
+	if grep -q -- "$2" "$WORK/out.txt"; then ok "$1"; else
+		bad "$1"
+		sed 's/^/      /' "$WORK/out.txt"
+	fi
+}
+fill_marks() { # stand in for the hand-filled answers
+	grep -rlE '<FILL:' --include='*.md' --include='*.txt' --include='*.json' --include='*.yml' . |
+		grep -v '^./library/_templates/' | xargs sed -i -E 's/<FILL:[^>]*>/filled/g'
+}
+commit() { git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m "$1"; }
+fresh() { # a new copy of the kit, set up and filled, in $WORK/p. $1: github (default) or local
 	rm -rf "$WORK/p"
 	mkdir "$WORK/p"
 	cp -a "$REPO/kit/." "$WORK/p/"
 	cd "$WORK/p" || exit 1
 	git init -q -b main .
 	python3 -I tools/init.py project "Harbor Notes" pat/harbor-notes "Pat" >/dev/null
+	python3 -I tools/init.py board "${1:-github}" >/dev/null
 	python3 -I tools/init.py area writing "drafts, edits and fact checks" >/dev/null
-	grep -rlE '<FILL:' --include='*.md' --include='*.txt' --include='*.json' --include='*.yml' . |
-		grep -v '^./library/_templates/' | xargs sed -i -E 's/<FILL:[^>]*>/filled/g'
+	fill_marks
 }
 
 echo "== 1. the untouched kit"
@@ -67,8 +80,17 @@ done
 echo "== 2. setup"
 rm -rf "$WORK/p" && mkdir "$WORK/p" && cp -a "$REPO/kit/." "$WORK/p/" && cd "$WORK/p" || exit 1
 git init -q -b main .
-passes "init project" python3 -I tools/init.py project "Harbor Notes" pat/harbor-notes "Pat"
+passes "init project" python3 -I tools/init.py project "Harbor Notes" pat/harbor-notes "Pat" --date 2031-02-03
+passes "the date given is the date written" grep -q "kit taken 2031-02-03" library/_shared/choices.md
+passes "work/ is in .gitignore" grep -qx "work/" .gitignore
+fails "walk says the board is not picked" "Pick one board" python3 -I library/_tools/walk.py
+passes "init board github" python3 -I tools/init.py board github
+passes "board/ is gone" test ! -e board
+passes "no board comment is left" bash -c '! grep -rq "<!-- board:" --include="*.md" .'
+passes "the GitHub lines stayed" grep -q "bash tools/claim.sh <issue> <thread>" library/_shared/rules.md
+passes "the local lines went" bash -c '! grep -q "board/README.md" library/_shared/rules.md CLAUDE.md'
 passes "init area" python3 -I tools/init.py area writing "drafts, edits and fact checks"
+passes "a new area page has four marks" test "$(grep -o '<FILL:' library/areas/writing/CONTEXT.md | wc -l)" = 4
 passes "init area twice changes nothing" python3 -I tools/init.py area writing "drafts, edits and fact checks"
 passes "the name is filled in" grep -q "^# Harbor Notes: rules for every session" CLAUDE.md
 passes "the area is routed" grep -q "library/areas/writing/CONTEXT.md" AGENTS.md
@@ -78,7 +100,7 @@ fails "walk lists the open marks" "not filled yet" python3 -I library/_tools/wal
 
 echo "== 3. a filled project passes the whole push check"
 fresh
-git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m "kit"
+commit "kit"
 passes "prepush" bash tools/prepush.sh
 passes "prepush installed the push guard" test "$(git config --get core.hooksPath)" = tools/githooks
 passes "vault checks for the new area" python3 -I library/_tools/vault.py checks writing
@@ -86,6 +108,9 @@ fails "vault checks for an area that is not there" "No area folder" python3 -I l
 echo scratch >scratch.txt
 fails "prepush stops on an untracked file" "Uncommitted or untracked" bash tools/prepush.sh
 rm scratch.txt
+printf '#!/usr/bin/env bash\necho made by the gate >gate-left-this.txt\n' >tools/check.sh
+commit "a gate that leaves a file"
+fails "prepush stops when the gate leaves a file" "left files changed or untracked" bash tools/prepush.sh
 
 echo "== 4. one thing broken at a time"
 fresh
@@ -133,7 +158,7 @@ fails "a guide that names a skill with no row" "names skill" python3 -I library/
 
 echo "== 5. the push guard and the hard rules hook"
 fresh
-git add -A && git -c user.name=t -c user.email=t@example.invalid commit -q -m "kit"
+commit "kit"
 HEAD_SHA=$(git rev-parse HEAD)
 ZERO=0000000000000000000000000000000000000000
 fails "guard refuses a push to main" "a push to main" \
@@ -156,6 +181,49 @@ passes "hook lets a plain push run" bash -c 'hook "git push -u origin work"'
 passes "hook lets an unrelated -f flag run" bash -c 'hook "gh api repos/a/b/issues -f title=x"'
 passes "hook lets a force push run on the owner's words" \
 	bash -c 'hook "OWNER_GO_AHEAD=\\\"the owner: yes\\\" git push --force-with-lease origin work"'
+
+echo "== 6. a project with no GitHub, and one with no git"
+fresh local
+passes ".github/ is gone" test ! -e .github
+passes "claim.sh and newbranch.sh are gone" bash -c '! test -e tools/claim.sh && ! test -e tools/newbranch.sh'
+passes "no board comment is left" bash -c '! grep -rq "<!-- board:" --include="*.md" .'
+passes "the rules send claims to board/README.md" grep -q "board/README.md" library/_shared/rules.md
+passes "no page names claim.sh" bash -c '! grep -rq "claim\.sh" --include="*.md" .'
+commit "kit"
+passes "prepush on main" bash tools/prepush.sh
+said "prepush says to ask for review" "Ask for review now"
+passes "paths are all alive" python3 -I library/_tools/paths.py --strict
+git checkout -q -b 1-first
+echo "- One more line." >>library/areas/writing/CONTEXT.md
+commit "work on a branch"
+git checkout -q main
+printf '# 1: first\nState: claimed\n' >board/1-first.md
+commit "board: claim 1"
+git checkout -q 1-first
+passes "prepush on a branch merges the local main" bash tools/prepush.sh
+passes "the board file came over from main" test -f board/1-first.md
+HEAD_SHA=$(git rev-parse HEAD)
+passes "guard lets the reviewer's merge reach main" \
+	bash -c "echo 'refs/heads/main $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
+rm -rf "$WORK/p" && mkdir "$WORK/p" && cp -a "$REPO/kit/." "$WORK/p/" && cd "$WORK/p" || exit 1
+python3 -I tools/init.py project "Harbor Notes" harbor-notes "Pat" >/dev/null
+python3 -I tools/init.py board local >/dev/null
+python3 -I tools/init.py area writing "drafts, edits and fact checks" >/dev/null
+fill_marks
+passes "prepush in a folder with no git" bash tools/prepush.sh
+said "it says git was skipped" "not a git repo"
+
+echo "== 7. a project that already has a CLAUDE.md"
+rm -rf "$WORK/q" && mkdir "$WORK/q" && cd "$WORK/q" || exit 1
+printf '# My tool\n\nAlways run the tests.\n' >CLAUDE.md
+passes "copy_kit runs" python3 -I "$REPO/tools/copy_kit.py" "$WORK/q"
+said "copy_kit lists the file it left alone" "^  CLAUDE.md "
+passes "the old CLAUDE.md is untouched" grep -q "Always run the tests." CLAUDE.md
+passes "the rest of the kit arrived" test -f library/_shared/rules.md -a -x tools/prepush.sh
+python3 -I tools/init.py project "My Tool" my-tool "Sam" >/dev/null
+python3 -I tools/init.py board local >/dev/null
+fill_marks
+fails "walk flags a CLAUDE.md that is not in the kit's shape" 'no "## Never" heading' python3 -I library/_tools/walk.py
 
 echo
 if [ "$FAILS" -gt 0 ]; then

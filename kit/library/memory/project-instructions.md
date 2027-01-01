@@ -11,12 +11,10 @@ ALWAYS
 - Never two threads on the same files.
 - Every pull request is reviewed by a session that did not write it.
 - Merged and checked: close its issue, then end its thread. Not checked yet: keep both open.
-- <FILL: how much to ask, copied from library/_shared/owner.md>
+- How much the owner is asked, what needs their word and what is theirs alone: library/_shared/owner.md.
 
 NEVER
-- <FILL: the Never list of CLAUDE.md, in short>
-
-OWNER ONLY: <FILL: the owner's own list, from library/_shared/owner.md>
+- Anything on the Never list of CLAUDE.md.
 
 REPORTING
-- <FILL: the shape of a report, from library/_shared/owner.md>
+- In the shape the owner asked for: library/vault/preferences/talking-and-process.md.

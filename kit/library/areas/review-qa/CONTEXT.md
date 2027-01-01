@@ -10,6 +10,8 @@ One job: be the gate between a thread's work and the people who use it. Review e
 
 Do NOT load: other areas' folders, unless a pull request touches them.
 
+A project with no lasting review thread still reviews from this page: a helper or a fresh session that is asked to review reads it and takes the one pull request it was given through Process from step 2 (`library/_shared/rules.md` section 3).
+
 ## Owns
 `docs/reviews/`, `library/areas/review-qa/status.md`, and the Seen counts in `library/vault/`.
 

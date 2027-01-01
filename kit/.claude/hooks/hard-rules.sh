@@ -51,7 +51,7 @@ while IFS= read -r one; do
 	fi
 	if grep -Eq -- "$FORCE" <<<"$one" && ! grep -Eq -- "^$GO" <<<"$one"; then
 		refuse "a force push needs the owner's go-ahead." \
-			"To update a branch, merge main into it (tools/prepush.sh) and push. To start new work after a merge, run tools/newbranch.sh. Only if the owner said so in their own words: OWNER_GO_AHEAD=\"<the owner's words>\" git push ..."
+			"To update a branch, merge main into it (tools/prepush.sh) and push. To start new work after a merge, start from the newest main. Only if the owner said so in their own words: OWNER_GO_AHEAD=\"<the owner's words>\" git push ..."
 	fi
 done < <(grep -Eo -- "($GO)?$PUSH" <<<"$joined")
 

@@ -22,7 +22,7 @@ The method answers each with files: a small routed read, a vault that turns repe
 | How a thread works | `library/_shared/rules.md` | The life of one piece of work, from claim to end report |
 | Area contract | `library/areas/<area>/CONTEXT.md` | One job, its inputs as exact paths, what not to load, what it owns, how it is checked, its traps |
 | Vault | `library/vault/` | The owner's dated calls, the problems that keep coming back, and one checklist built from them |
-| Board | issues and pull requests, or `board/` | All work state. Never a page in the library |
+| Board | GitHub issues and pull requests, or the folder `board/` where there is no GitHub | All work state. Never a page in the library |
 | Templates | `library/_templates/` | The shapes new pages and issues are copied from |
 | Checks | `library/_tools/`, `tools/` | Scripts that hold the structure: links, routes, contract shape, read budget, the push check |
 | Coordinator guide | `library/coordinator/` | Turning asks into issues, starting threads, the sweep, the upkeep passes |
@@ -45,7 +45,7 @@ The method answers each with files: a small routed read, a vault that turns repe
 
 **8. Short fresh threads.** One thread per small issue, ended when the issue closes. The few threads that last (review, and anything tied to one machine) are replaced about daily and start from a status file. Why: a long context drifts and costs more each turn. A fresh thread that starts from files proves the files still work.
 
-**9. Nobody signs off their own work.** Every change goes spec, build, review, check, and the review is by a session that did not write it. Why: the writer reads what it meant to write.
+**9. Nobody signs off their own work.** Every change goes spec, build, review, check, and the review is by a session that did not write it: a review thread, a helper given only the issue and the diff, or a fresh session. An owner may choose to be the second look for small changes. Why: the writer reads what it meant to write.
 
 **10. Done means seen working.** The gate passes, the checks pass and the change was seen working in the real thing. A pull request says what was seen and what was not proven. Merged is not done: the issue closes after the check, not at the merge. Why: a fix tested only where it was written passes its test and still fails for the person who asked.
 
@@ -55,7 +55,7 @@ The method answers each with files: a small routed read, a vault that turns repe
 
 **13. One new file per entry.** A list many threads add to (decisions, switches, map lines) is a folder with one file per entry. Why: when every pull request appends to the same file, each merge makes the next one conflict.
 
-**14. Risky changes ship behind a switch.** Anything real users can notice is off by default and goes live as its own step. Why: a switch flips back in a minute, and a bad release does not.
+**14. Risky changes ship behind a switch.** Where the work reaches people other than the owner, anything they can notice is off by default and goes live as its own step. Why: a switch flips back in a minute, and a bad release does not.
 
 **15. The owner's time is the scarce thing.** The owner draws one line: what they are asked and what is theirs alone. Everything on the near side of that line is a pick the thread takes, writes down and reports. Reports are short and put the answer first. Why: a thread that waits for an owner who is away has stopped, and an owner sent ten questions answers none.
 
@@ -72,7 +72,7 @@ The method answers each with files: a small routed read, a vault that turns repe
 
 ## What it costs
 - Setup takes an hour or two, and upkeep is real work every few days.
-- It suits a project that lasts weeks or more, or one that several sessions work on. For a single afternoon's task, a chat is enough.
+- The full kit suits a project that lasts weeks or more, or one that several sessions work on. A handful of files needs only the one page of the smallest size, and a single afternoon's task needs nothing.
 - It does not make an agent right. It makes what went wrong findable, and fixable in one place.
 
 ## Where it came from
