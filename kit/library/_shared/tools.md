@@ -4,7 +4,7 @@ Look here before you write a script, a check or a workflow, and use or extend wh
 
 | Tool | Use it when | More |
 |---|---|---|
-| `tools/prepush.sh` | Before every push or review request | `library/_shared/rules.md` section 4 |
+| `tools/prepush.sh` | Before every push or review request. `LINKS_SKIP` at its top names folders the link check leaves alone | `library/_shared/rules.md` section 4 |
 | `tools/check.sh` | Never by hand: `prepush.sh` and CI run it. It is this project's own gate | its header |
 | `tools/claim.sh` | Taking, dropping or checking a claim on an issue | its header <!-- board:github --> |
 | `tools/newbranch.sh` | Starting new work on your branch after its pull request merged | its header <!-- board:github --> |

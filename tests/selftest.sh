@@ -11,6 +11,9 @@
 #   5. feeds the push guard and the hard rules hook a push to main and a force push, and sees both refused
 #   6. sets up a project with no GitHub and one with no git at all, and runs the push check in each
 #   7. copies the kit into a project that already has a CLAUDE.md, and sees that file kept and then flagged
+#   8. sets the kit up in a project that has files of its own where the kit's files go (.github/, board/, git
+#      hooks, old docs with a dead link, a text file that is not UTF-8) and sees every one of them left alone
+#   9. sets the kit up in a subfolder of a larger git repo
 set -uo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -226,6 +229,78 @@ python3 -I tools/init.py project "My Tool" my-tool "Sam" >/dev/null
 python3 -I tools/init.py board local >/dev/null
 fill_marks
 fails "walk flags a CLAUDE.md that is not in the kit's shape" 'no "## Never" heading' python3 -I library/_tools/walk.py
+
+echo "== 8. a project with files of its own where the kit's files go"
+own() { # a project with its own files, then the kit copied in, in $WORK/o
+	rm -rf "$WORK/o"
+	mkdir -p "$WORK/o/.github/workflows" "$WORK/o/board" "$WORK/o/docs" "$WORK/o/tools"
+	cd "$WORK/o" || exit 1
+	git init -q -b main .
+	git config user.name selftest && git config user.email selftest@example.invalid
+	echo "name: tests" >.github/workflows/tests.yml
+	echo "* @pat" >.github/CODEOWNERS
+	echo "name: my own check" >.github/workflows/check.yml
+	echo "(kicad_pcb)" >board/main.kicad
+	echo "board notes" >board/notes.md
+	printf 'caf\xe9 notes\n' >docs/old.txt # Latin-1, not UTF-8
+	printf 'caf\xe9 notes\n' >old.md
+	printf 'caf\xe9\n' >tools/legacy.txt
+	python3 -I "$REPO/tools/copy_kit.py" "$WORK/o" >/dev/null
+}
+own
+passes "init project runs past a text file that is not UTF-8" python3 -I tools/init.py project "Own" pat/own "Pat"
+passes "init left runs past it too" python3 -I tools/init.py left
+passes "init board local" python3 -I tools/init.py board local
+said "it names the file it left alone" "not the kit's own file: .github/workflows/check.yml"
+passes "the project's own .github files stayed" test -f .github/workflows/tests.yml -a -f .github/CODEOWNERS
+passes "the project's own check.yml is as it was" grep -qx "name: my own check" .github/workflows/check.yml
+passes "the kit's forms and labels went" bash -c '! test -e .github/ISSUE_TEMPLATE && ! test -e .github/labels.json'
+passes "the kit's claim.sh went" test ! -e tools/claim.sh
+passes "the project's other files are as they were" bash -c 'test "$(wc -c <old.md)" = 11 && test "$(wc -c <tools/legacy.txt)" = 5'
+own
+python3 -I tools/init.py project "Own" pat/own "Pat" >/dev/null
+passes "init board github" python3 -I tools/init.py board github
+passes "the project's own board files stayed" test -f board/main.kicad -a -f board/notes.md
+passes "the kit's board page went" bash -c '! test -e board/README.md && ! test -e board/done'
+passes "init area leaves the project's own check.yml alone" python3 -I tools/init.py area writing "drafts"
+passes "the project's own check.yml is still as it was" grep -qx "name: my own check" .github/workflows/check.yml
+fresh
+mkdir -p docs/old && echo "[gone](nowhere.md)" >docs/old/notes.md
+commit "kit, and old docs with a dead link"
+fails "a dead link in the project's old docs fails the push check" "no such file" bash tools/prepush.sh
+sed -i 's|^LINKS_SKIP=""$|LINKS_SKIP="docs/old"|' tools/prepush.sh
+commit "leave the old docs to the owner"
+passes "the push check passes with that folder in LINKS_SKIP" bash tools/prepush.sh
+fresh
+commit "kit"
+git config core.hooksPath .husky
+passes "prepush in a clone with its own core.hooksPath" bash tools/prepush.sh
+said "it says the guard was not installed" "push guard was not installed"
+passes "the project's core.hooksPath stayed" test "$(git config --get core.hooksPath)" = .husky
+fresh
+commit "kit"
+printf '#!/bin/sh\n' >.git/hooks/pre-commit
+passes "prepush in a clone with a hook in .git/hooks" bash tools/prepush.sh
+said "it says the guard was not installed over them" "not installed over them"
+passes "core.hooksPath stayed unset" bash -c '! git config --get core.hooksPath'
+
+echo "== 9. the kit in a subfolder of a larger repo"
+rm -rf "$WORK/big" && mkdir -p "$WORK/big/apps/notes" && cd "$WORK/big" || exit 1
+git init -q -b main .
+git config user.name selftest && git config user.email selftest@example.invalid
+echo "# the larger repo" >README.md
+cp -a "$REPO/kit/." apps/notes/ && cd apps/notes || exit 1
+python3 -I tools/init.py project "Harbor Notes" pat/harbor-notes "Pat" >/dev/null
+python3 -I tools/init.py board github >/dev/null
+python3 -I tools/init.py area writing "drafts, edits and fact checks" >/dev/null
+fill_marks
+commit "the kit in a subfolder"
+passes "prepush from the subfolder" bash tools/prepush.sh
+passes "the guard is installed from the subfolder" test "$(git config --get core.hooksPath)" = apps/notes/tools/githooks
+passes "work/ is ignored in the subfolder" grep -qx "work/" .gitignore
+HEAD_SHA=$(git rev-parse HEAD)
+fails "the guard still refuses a push to main there" "a push to main" \
+	bash -c "cd '$WORK/big' && echo 'refs/heads/work $HEAD_SHA refs/heads/main $ZERO' | bash apps/notes/tools/githooks/pre-push"
 
 echo
 if [ "$FAILS" -gt 0 ]; then

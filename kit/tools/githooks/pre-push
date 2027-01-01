@@ -21,7 +21,8 @@
 
 zero=0000000000000000000000000000000000000000
 blocked=""
-top=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+# the project's root: two folders above this file, also when the project is a subfolder of a larger repo
+top=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd || pwd)
 guard_main=1
 [ -f "$top/board/README.md" ] && guard_main=0
 while read -r local_ref local_sha remote_ref remote_sha; do

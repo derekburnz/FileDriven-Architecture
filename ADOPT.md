@@ -76,17 +76,21 @@ This page is the project's memory. Read it at the start of each session and keep
 When the project outgrows one page, move up to the Folder size.
 
 ## 4. Folder and Team: look first
-Before you copy anything, list what the project already has. The copy never overwrites a file, so each of these is merged by hand.
+**Save first.** Setup adds files and takes some out again. If the project is in git, see that its work is committed before you copy anything in, and ask the owner to commit what is not. If it is not in git, ask the owner for a copy of the folder first. Why: a step that went wrong can then be undone.
+
+Then list what the project already has. The copy never overwrites a file and setup never removes one the project had, so each of these is merged by hand.
 
 - **A `CLAUDE.md` or `AGENTS.md`:** keep every rule it holds. Take the kit's page and move each old line to its home in the kit's shape: an always-on rule into `CLAUDE.md` from number 13, a never into its Never list, routing into `AGENTS.md`, know-how for one kind of work into that area's `CONTEXT.md`, a preference into the vault with today's date and "carried over". Show the owner the old page beside the new one before you replace it. The setup check fails until `CLAUDE.md` has the kit's shape.
 - **A `.claude/settings.json`:** add the kit's hook entry to it, or leave the hook out and say so.
-- **A `.github/` folder:** keep the project's workflows and forms. Add the kit's files beside them.
+- **A `.github/` folder:** keep the project's workflows and forms. The kit's files go beside them.
+- **A `board/` folder of the project's own:** it stays. If you pick the file board in section 6, its issue files share that folder: say so to the owner.
+- **Git hooks of the project's own** (Husky, a `core.hooksPath`, files in `.git/hooks`): they stay. `tools/prepush.sh` then leaves its push guard out and prints how to call it from the project's own hook.
 - **Docs:** leave them where they are and name them in `library/_shared/folders.md`.
 - **Tests or CI:** keep them. Call the project's test command from `tools/check.sh`.
 - **Source files:** never moved by the adoption.
 
 ## 5. Get the kit
-The kit is the folder [kit/](kit/). Its contents go to the root of the owner's project. [KIT.md](KIT.md) lists every file with its job.
+The kit is the folder [kit/](kit/). Its contents go to the root of the owner's project. [KIT.md](KIT.md) lists every file with its job. In a repo that holds several projects, the root is the project's own folder, and the kit's `.github/` files then need moving to the repo's root by hand, because GitHub reads them only there.
 
 - **With a shell, git and Python:** clone this repo to a scratch folder and run its copy script, which never overwrites and lists each file it left alone:
   `git clone --depth 1 https://github.com/derekburnz/FileDriven-Architecture /tmp/fda && python3 -I /tmp/fda/tools/copy_kit.py <project root>`
@@ -99,7 +103,7 @@ Read each script before you run it. They are short, and `tools/`, `library/_tool
 The kit's pages hold fill-in marks, the text `<FILL: what goes here>`. Setup is done when none is left. Most are filled by three commands.
 
 1. **The project:** `python3 -I tools/init.py project "<Project Name>" <owner/repo> "<Owner Name>" --date <the owner's date today>`. It fills the name, the repo, the owner and the date everywhere. With no repo, give the folder's name.
-2. **The board:** `python3 -I tools/init.py board github` when the project's issues and pull requests are on GitHub, else `python3 -I tools/init.py board local`. It removes the other board's files and lines. With `local`, the folder `board/` holds the issues, and `board/README.md` says what stands in for a pull request.
+2. **The board:** `python3 -I tools/init.py board github` when the project's issues and pull requests are on GitHub, else `python3 -I tools/init.py board local`. It takes out the other board's lines and the kit's own files for it, never a file the project had. With `local`, the folder `board/` holds the issues, and `board/README.md` says what stands in for a pull request.
 3. **The areas:** `python3 -I tools/init.py area <name> "<kinds of work>"`, once per area from answer 3.
 4. **By hand:** `python3 -I tools/init.py left` lists the marks still open. Each takes an answer from section 2, or what you can see in the project.
 
@@ -126,6 +130,7 @@ With no shell, do the commands by hand. Replace the marks. For the board, delete
 
 ## 7. Check it
 1. Commit the setup: on a branch when the project uses pull requests, else on main. It is the one change that is not an issue first. Then run `bash tools/prepush.sh`. It must end with "Pre-push check passed". Each failure says what to fix.
+   - **A dead link in docs the project had before:** the link check reads every page in the project. Do not rewrite the owner's docs to get past it. Name their folder in `LINKS_SKIP` at the top of `tools/prepush.sh`, and list the dead links in your report.
 2. Do the cold start test by hand, once. Open `AGENTS.md` as if you had never seen the project and follow it to one area. Can you say what to read, what the job is, what to write and how it is checked? Fix the files where you cannot.
 
 ## 8. The second look
@@ -151,7 +156,7 @@ The first ask the owner makes goes through the whole loop, so the loop is proven
 Then send one short message, in the shape they asked for:
 - The size you set up and the areas.
 - Each default you chose for them.
-- What setup added that acts by itself: `tools/prepush.sh` sets this clone's `core.hooksPath` so a push guard runs before each push, and `.claude/settings.json` runs `.claude/hooks/hard-rules.sh` before each shell command in Claude Code.
+- What setup added that acts by itself: `tools/prepush.sh` sets this clone's `core.hooksPath` so a push guard runs before each push (it leaves that alone when the clone already runs hooks of its own), and `.claude/settings.json` runs `.claude/hooks/hard-rules.sh` before each shell command in Claude Code.
 - What a change costs from now on: an issue first and a second look before it counts as done. Name who gives the second look.
 - What is theirs to do, with the exact clicks.
 - That from now on they only need to say what they want.
