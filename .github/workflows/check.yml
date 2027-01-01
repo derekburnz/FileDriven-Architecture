@@ -1,0 +1,24 @@
+# This repo's own check: the kit must work. It runs tests/selftest.sh, which sets the kit up in a scratch folder
+# the way a project would, runs every kit check, and breaks one thing at a time to see the right check fail.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: The kit's self-test
+        run: bash tests/selftest.sh
+      - name: KIT.md is current
+        run: python3 -I tools/kit_index.py --check
+      - name: This repo's own links
+        run: python3 -I kit/library/_tools/links.py .
