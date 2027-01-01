@@ -29,7 +29,7 @@ Task:
 <switch key, or "no">
 
 ### Owner's words
-"<their words>" (<name>, <date>)
+"<their words>" (<name>, <date>). For an issue a thread found itself: found by <who>, while working on #<n>.
 
 ### Read first
 <exact pages and skills the thread reads, from the area's CONTEXT.md, plus each preference page the subject calls for>

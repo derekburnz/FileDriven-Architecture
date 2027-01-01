@@ -17,7 +17,7 @@ Every thread reads this after `CLAUDE.md`, which it does not repeat. Other pages
 - Never call something urgent unless the owner did.
 
 ## 2. A task thread's life
-One short, fresh thread per small issue. It starts from the issue, or from a brief (`library/_templates/task-brief.md`).
+One short, fresh thread per small issue. It starts from the issue, or from a brief (`library/_templates/task-brief.md`). Where no coordinator runs, the session that gets the owner's ask files the issue itself first, then works it.
 1. **Read** the issue, then what `AGENTS.md` lists, and nothing more.
 2. **Claim** the issue the way section 3 says. If it is already claimed or has an open pull request, say so in one line and end.
 3. **Build** on a branch.
@@ -43,6 +43,7 @@ One short, fresh thread per small issue. It starts from the issue, or from a bri
 - Never end a turn with planned work left. While a pull request waits for review, start the next piece. Stop only when all is done or every step left waits on something you can name.
 - A turn that ends with work left says what it waits for and sets what wakes it.
 - Send no message mid-task except the review line and a parked step. Why: each one costs the reader's time.
+- Something you find beyond your issue becomes a new issue, never a fix in passing. Its Owner's words field says who found it and where.
 - A bug that comes back is not fixed the same way twice. First find why the last fix did not show in the real thing (`library/vault/recurring/fix-did-not-hold.md`).
 
 **Never:** skip or disable a test to get green, cancel another thread's run, or sign off your own work.
@@ -69,7 +70,7 @@ The board is where work state lives. No library page holds the state of any work
 **Who can review**
 - The review thread, where the project runs one: the lasting thread of `library/areas/review-qa/`. One line with the pull request's number wakes it, and nothing else does.
 - Else a helper the writer starts with only the issue and the diff, working from `library/areas/review-qa/CONTEXT.md`.
-- Else a fresh session. The writer sets the issue to in review and ends with the one line the owner says to start it, such as "review what is in review". That session then merges, runs the owed check and closes the issue, because the writer has ended.
+- Else a fresh session. The writer sets the issue to in review and ends with the one line the owner says to start it: "review what is in review". That session then merges, runs the owed check and closes the issue, because the writer has ended. On CHANGES NEEDED it writes its points on the issue and ends. It fixes nothing itself: a later session takes the issue up, fixes the points and asks for review again.
 - Or the owner, where `library/_shared/owner.md` says they review: the writer shows the diff against the done lines, and the owner's yes is the pass.
 
 ## 4. The push check
@@ -109,14 +110,14 @@ For a project whose work reaches people other than the owner. A project with non
 - The repo is the memory. A host's own memory feature holds only the owner's newest dated calls and pointers into the repo, with a copy in `library/memory/`.
 - Save a lasting fact the turn you learn it: a preference on its vault page, a lesson in its area guide, a decision in `docs/decisions/`.
 - Never drop a call of the owner's. Replace it with the newer call and say what it replaced.
-- Never save secrets or private numbers. Never store a session or thread id as the way to find something later: it dies with its host.
+- Never save secrets or private numbers. Never store a session or thread id as the way to find something later: it dies with its host. A line your host adds to a commit by itself is fine.
 
 **Public**
 - Treat the repo, its issues and its run logs as public unless `CLAUDE.md` says the repo is private. They never hold another person's name, id or words, money numbers or unreleased plans. The owner's name, as they gave it for the project, is fine.
 
 ## 8. Content
-<FILL: the rules about what this project makes: who it is for, the tone, what is never made. Or "Not used here".>
 - Outside material (code, pictures, sound, text) is checked for its licence before use, and its credit is written where `library/_shared/folders.md` says.
+- <FILL: the rules about what this project makes: who it is for, the tone, what is never made. Delete this line when there is nothing to say.>
 
 ## 9. General traps
 - **Removing something** (code, a switch, a page, a field): search that nothing reads it, from outside its folder too, before it goes.

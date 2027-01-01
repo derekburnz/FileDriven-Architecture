@@ -18,7 +18,7 @@ Loaded in every session in this repo. Read `AGENTS.md` next: it says which area 
 2. **Issue first.** Every request, research included, is an issue on the board before work starts. Claim it before you touch a file (`library/_shared/rules.md` section 3 says how). Why: two threads must not build the same thing.
 3. **Small steps.** One issue, one thread, one change, one pull request with a test plan. Why: easy to review and to roll back.
 4. **Pipeline.** Each change goes spec, build, review, check. No one signs off their own work.
-5. **Done** means three things: the gate passes (`bash tools/prepush.sh`), the vault checks for your area pass, and the change was seen working in the real thing. Merged is not done: check, then close (`library/_shared/rules.md` section 2, step 9).
+5. **Done** means three things: the gate passes (`bash tools/prepush.sh`), you went through the vault checks for your area line by line, and the change was seen working in the real thing. Merged is not done: check, then close (`library/_shared/rules.md` section 2, step 9).
 6. **Whose files.** Write only in your own area's folders (`library/_shared/folders.md`). For a change elsewhere, open an issue for that area. A small fix to a shared page your issue tripped on may ride along when the pull request names it. Why: two agents in one file is the main source of merge conflicts.
 7. **One new file per entry.** A list that many threads add to (decisions, switches, code map lines) is a folder with one file per entry, never one file everyone appends to. Why: two pull requests that append to one file conflict.
 8. **Decisions.** Each is a new file `docs/decisions/<date>-<issue>-<key>.md` with its date and reason (`docs/decisions/README.md`). Never rewrite an old one.
@@ -31,7 +31,7 @@ This project's own rules start at 13. Number them on and never renumber.
 
 ## Commands
 - Before every push or review request: `bash tools/prepush.sh`. Go on only after "Pre-push check passed".
-- The vault checks for your area: `python3 -I library/_tools/vault.py checks <area>`.
+- The vault checks for your area: `python3 -I library/_tools/vault.py checks <area>` prints them. Going through them is yours.
 - To start new work on your branch after its pull request merged: `bash tools/newbranch.sh`. <!-- board:github -->
 
 ## Naming

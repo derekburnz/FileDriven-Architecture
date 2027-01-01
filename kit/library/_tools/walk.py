@@ -16,7 +16,8 @@ to read, what to write and how the work is checked. A person still walks one are
   6. Setup is finished. --kit skips this part; only the kit's own repo uses it.
      - CLAUDE.md has the kit's shape, the headings Never and Rules. A CLAUDE.md the project had before the kit
        was copied in fails here until its rules are merged into that shape.
-     - One board was picked: not both board/README.md and tools/claim.sh, and no "<!-- board:" comment left.
+     - One board was picked: not both the kit's board/README.md and tools/claim.sh, and no "<!-- board:"
+       comment left. A board/README.md of the project's own does not count.
      - No fill-in mark is left in a page or a config file: the text "<FILL:" outside library/_templates/.
      The last two look only where the kit's own files live (PLACES below), never in the project's other files.
 
@@ -36,6 +37,8 @@ SPAN = re.compile(r"`([^`\n]+)`")
 PATHLIKE = re.compile(r"^\.?[\w\-]+(?:/[\w.\-]+)+/?$")
 FENCE = re.compile(r"^\s{0,3}(```|~~~)")
 TEXT = {".md", ".txt", ".json", ".yml", ".yaml"}
+# The first heading of the kit's board/README.md. A board/README.md without it is the project's own page.
+BOARD_WORDS = "Board: for a project with no GitHub"
 PLACES = ["CLAUDE.md", "AGENTS.md", "library", "docs/decisions", "docs/reviews", "board", "tools", ".claude",
           ".github"]
 
@@ -128,7 +131,14 @@ def main() -> int:
                 if name not in have:
                     problems.append(f"CLAUDE.md: no \"## {name}\" heading. It is not in the kit's shape: merge its "
                                     "rules into the kit's CLAUDE.md")
-        if (root / "board/README.md").is_file() and (root / "tools/claim.sh").is_file():
+        board_page = root / "board/README.md"
+        kit_board = False
+        if board_page.is_file():
+            try:
+                kit_board = BOARD_WORDS in board_page.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                kit_board = False
+        if kit_board and (root / "tools/claim.sh").is_file():
             problems.append("Both board/README.md and tools/claim.sh are here. Pick one board: "
                             "python3 -I tools/init.py board github, or board local")
         found: list[Path] = []

@@ -196,7 +196,8 @@ passes "the rules send claims to board/README.md" grep -q "board/README.md" libr
 passes "no page names claim.sh" bash -c '! grep -rq "claim\.sh" --include="*.md" .'
 commit "kit"
 passes "prepush on main" bash tools/prepush.sh
-said "prepush says to ask for review" "Ask for review now"
+said "prepush on main says it passed" "^Pre-push check passed.$"
+passes "the reading order names the board page" grep -q '^1\. .*`board/README.md`' AGENTS.md
 passes "paths are all alive" python3 -I library/_tools/paths.py --strict
 git checkout -q -b 1-first
 echo "- One more line." >>library/areas/writing/CONTEXT.md
@@ -206,6 +207,11 @@ printf '# 1: first\nState: claimed\n' >board/1-first.md
 commit "board: claim 1"
 git checkout -q 1-first
 passes "prepush on a branch merges the local main" bash tools/prepush.sh
+said "prepush on a branch says to ask for review" "Pre-push check passed. Ask for review now."
+git checkout -q --detach
+passes "prepush --ci on a detached head" bash tools/prepush.sh --ci
+passes "it left the branch where it was" test "$(git rev-parse 1-first)" = "$(git rev-parse HEAD)"
+git checkout -q 1-first
 passes "the board file came over from main" test -f board/1-first.md
 HEAD_SHA=$(git rev-parse HEAD)
 passes "guard lets the reviewer's merge reach main" \
@@ -263,6 +269,12 @@ passes "init board github" python3 -I tools/init.py board github
 passes "the project's own board files stayed" test -f board/main.kicad -a -f board/notes.md
 passes "the kit's board page went" bash -c '! test -e board/README.md && ! test -e board/done'
 passes "init area leaves the project's own check.yml alone" python3 -I tools/init.py area writing "drafts"
+echo "# Board: the circuit board" >board/README.md
+fill_marks
+passes "walk takes a board/README.md of the project's own for what it is" python3 -I library/_tools/walk.py
+HEAD_SHA=$(git rev-parse -q --verify HEAD || echo 1111111111111111111111111111111111111111)
+fails "the guard still refuses a push to main beside it" "a push to main" \
+	bash -c "echo 'refs/heads/work $HEAD_SHA refs/heads/main $ZERO' | bash tools/githooks/pre-push"
 passes "the project's own check.yml is still as it was" grep -qx "name: my own check" .github/workflows/check.yml
 fresh
 mkdir -p docs/old && echo "[gone](nowhere.md)" >docs/old/notes.md

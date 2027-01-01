@@ -11,7 +11,7 @@ A line that ends with **Scripted** is caught by the script it names. Still read 
 Each section heading names the areas that run it, as `(areas: a, b)` or `(areas: all)`.
 
 ## Every change (areas: all)
-- [ ] **fail** Merge the newest main right before you ask for review, and the board shows no conflict. Touching a file many threads share: look at the open pull requests that touch it first. [merge-conflicts-hot-files](recurring/merge-conflicts-hot-files.md) **Scripted** in part: `tools/prepush.sh` merges main and stops on a conflict. The look at open pull requests is yours.
+- [ ] **fail** Merge the newest main right before you ask for review, and the board shows no conflict. Touching a file many threads share: look at the open pull requests that touch it first. [merge-conflicts-hot-files](recurring/merge-conflicts-hot-files.md) **Scripted** in part: `tools/prepush.sh` merges main and stops on a conflict. The look at open pull requests is yours. A commit on main that changes only board files after that does not count.
 - [ ] **fail** The list of changed files against the merge base holds no scratch file, no file of another area and no file cut off mid line. [stray-or-cut-files](recurring/stray-or-cut-files.md)
 - [ ] **fail** Nothing in the change goes against a dated call on the [preferences](README.md#preferences) pages for its area. A call that no longer fits is the owner's to change, not the pull request's. [talking-and-process](preferences/talking-and-process.md)
 - [ ] **fail** No secret, other person's name or id, or private number in the diff, the pull request body, an issue comment or a log the change prints. [private-data-leaks](recurring/private-data-leaks.md)
